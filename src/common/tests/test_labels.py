@@ -107,6 +107,8 @@ def test_registry_lookup():
         "iemocap_ser4",
         "mosei_sentiment7",
         "mosei_emotion6",
+        "meld_emotion7",
+        "cremad_emotion6",
         "wesad_state_3class",
         "wesad_state_4class",
     }

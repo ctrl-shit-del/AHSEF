@@ -220,6 +220,34 @@ MOSEI_EMOTION6 = LabelSpace(
     ),
 )
 
+MELD_EMOTION7 = LabelSpace(
+    name="meld_emotion7",
+    classes=("neutral", "happy", "surprise", "angry", "sad", "disgust", "fear"),
+    description="MELD seven-way utterance emotion protocol (neutral / joy / surprise / "
+                "anger / sadness / disgust / fear), with MELD's joy, anger and sadness "
+                "under the project's standardized names happy, angry and sad.",
+    limitation=(
+        "MELD's official train/dev/test partition is not speaker-disjoint: the "
+        "Friends main cast appears in every split. Results on it are not "
+        "speaker-independent, which is the protocol every published MELD number "
+        "uses, but they must not be read as such."
+    ),
+)
+
+CREMAD_EMOTION6 = LabelSpace(
+    name="cremad_emotion6",
+    classes=("neutral", "happy", "sad", "angry", "fear", "disgust"),
+    description="CREMA-D six-way acted emotion protocol, labelled by the actor's "
+                "intended emotion (the file-name code), not the crowd-perceived vote.",
+    limitation=(
+        "Labels are intended, not perceived: CREMA-D's raters disagree with the "
+        "intended emotion on a large share of clips, and its per-modality perceived "
+        "votes (voice / face / both) are kept separately for analysis. Every actor "
+        "speaks the same twelve sentences, so text carries no emotion and is not a "
+        "modality here."
+    ),
+)
+
 WESAD_STATE_3CLASS = LabelSpace(
     name="wesad_state_3class",
     classes=WESAD_STATE_CLASSES,
@@ -248,6 +276,8 @@ LABEL_SPACES: Mapping[str, LabelSpace] = MappingProxyType({
         IEMOCAP_SER4,
         MOSEI_SENTIMENT7,
         MOSEI_EMOTION6,
+        MELD_EMOTION7,
+        CREMAD_EMOTION6,
         WESAD_STATE_3CLASS,
         WESAD_STATE_4CLASS,
     )

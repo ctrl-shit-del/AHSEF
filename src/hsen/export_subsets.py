@@ -44,7 +44,7 @@ import torch
 from src.hsen.counterfactual import subset_availability
 from src.hsen.data import build_dataloader
 from src.hsen.evidential import alpha_from_logits, uncertainty_decomposition
-from src.hsen.experiment import build_experiment
+from src.hsen.experiment import build_experiment, run_feature_root
 from src.hsen.labels.base import MISSING_CLASS_ID
 from src.hsen.models.hsen import build_hsen
 
@@ -144,13 +144,22 @@ def export(
         data_fraction=float(trainer.get("data_fraction", 1.0)),
         seed=int(trainer.get("seed", 42)),
         fusion=model_config.get("fusion", "concat"),
+        # Every architectural field the run recorded, not a hand-picked subset:
+        # a run with a non-default conv_kernel, ffn_multiplier, modality_heads
+        # or max_length would otherwise rebuild a different model.
         model_overrides={
             key: model_config[key]
-            for key in ("model_dim", "num_layers", "num_heads", "dropout",
-                        "attention_dropout", "predict_valence", "predict_arousal")
+            for key in ("model_dim", "num_layers", "num_heads", "ffn_multiplier",
+                        "conv_kernel", "dropout", "attention_dropout",
+                        "modality_heads", "predict_valence", "predict_arousal",
+                        "max_length")
             if key in model_config
         },
         include_test=(split == "test"),
+        # The inputs must be the ones the model was trained on: same cache root
+        # (a run may have used --feature_dir) and same standardization.
+        feature_root=run_feature_root(summary),
+        standardize=tuple(trainer.get("standardize") or ()),
     )
     if split not in bundle.datasets:
         raise ExportError(f"Split {split!r} not built; have {sorted(bundle.datasets)}")
@@ -182,15 +191,36 @@ def export(
             # Intersected with what the sample actually has, so a subset naming
             # a modality this corpus lacks degrades instead of fabricating it.
             availability = subset_availability(present, subset)
-            if not bool(torch.stack(list(availability.values()), dim=1).any(dim=1).all()):
-                # Every modality in this subset is absent for some sample. Those
-                # rows have nothing to predict from; skip the subset for them
-                # rather than feed the fusion an empty observation.
-                keep = torch.stack(list(availability.values()), dim=1).any(dim=1).cpu()
+            # Rows for which every modality in this subset is absent have
+            # nothing to predict from. They are dropped BEFORE the forward pass:
+            # some fusions (husformer) refuse an all-empty row outright.
+            keep_device = torch.stack(list(availability.values()), dim=1).any(dim=1)
+            keep = keep_device.cpu()
+            if not bool(keep.any()):
+                continue
+            if not bool(keep.all()):
+                features = {k: v[keep_device] for k, v in features.items()}
+                masks = {k: v[keep_device] for k, v in masks.items()}
+                availability = {k: v[keep_device] for k, v in availability.items()}
+                truth = truth[keep]
+                sample_ids = [sid for sid, kept in zip(batch["sample_ids"], keep.tolist()) if kept]
             else:
-                keep = torch.ones(len(truth), dtype=torch.bool)
+                sample_ids = list(batch["sample_ids"])
+            # What each row actually received: a MELD clip with no usable face
+            # asked for audio+video gets audio only, and must not be counted as
+            # a measured video gain of zero.
+            effective = ["+".join(m for m in subset if bool(availability[m][row]))
+                         for row in range(len(truth))]
 
-            logits = model(features, masks, availability)["logits"].float().cpu()
+            outputs = model(features, masks, availability)
+            logits = outputs["logits"].float().cpu()
+            # Regression head on the [-1, 1] scale (MOSEI: sentiment / 3), kept
+            # so a regression protocol can define a fix by sign or by error.
+            score = (outputs["valence"].float().cpu().view(-1)
+                     if outputs.get("valence") is not None else None)
+            true_score = batch["targets"].get("valence")
+            if true_score is not None:
+                true_score = true_score[keep] if not bool(keep.all()) else true_score
             predicted = logits.argmax(dim=-1)
             num_classes = logits.shape[-1]
             # The protocol's neutral point, for an ORDINAL label space. MOSEI's
@@ -199,7 +229,7 @@ def export(
             # unordered space (IEMOCAP's emotions) the two derived columns below
             # are meaningless and only the one-hot indicators should be used.
             neutral_index = (num_classes - 1) // 2
-            valid = (truth != MISSING_CLASS_ID) & keep
+            valid = truth != MISSING_CLASS_ID
 
             alpha = alpha_from_logits(logits.double())
             pieces = uncertainty_decomposition(alpha)
@@ -211,9 +241,12 @@ def export(
                 if not bool(valid[row]):
                     continue
                 rows.append({
-                    "sample_id": batch["sample_ids"][row],
+                    "sample_id": sample_ids[row],
                     "subset": label,
                     "n_modalities": len(subset),
+                    "effective_subset": effective[row],
+                    "n_effective": effective[row].count("+") + 1,
+                    "subset_complete": int(effective[row] == label),
                     "true_id": int(truth[row]),
                     "predicted_id": int(predicted[row]),
                     # The ANCHOR's prediction, known before the candidate is
@@ -224,6 +257,9 @@ def export(
                     "predicted_polarity": (abs(int(predicted[row]) - neutral_index)
                                            / max(1, neutral_index)),
                     "correct": int(predicted[row] == truth[row]),
+                    "predicted_score": float(score[row]) if score is not None else float("nan"),
+                    "true_score": (float(true_score[row]) if true_score is not None
+                                   else float("nan")),
                     "max_probability": float(probabilities[row].max()),
                     "softmax_entropy": float(entropy_softmax[row]),
                     "vacuity": float(pieces["vacuity"][row]),

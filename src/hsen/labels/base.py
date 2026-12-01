@@ -190,9 +190,13 @@ def resolve_label_adapter(name: str, **kwargs) -> LabelAdapter:
     the concrete adapters that implement its protocol.
     """
     from src.hsen.labels.iemocap import IEMOCAPLabelAdapter
+    from src.hsen.labels.cremad import CREMADLabelAdapter
+    from src.hsen.labels.meld import MELDLabelAdapter
     from src.hsen.labels.mosei import MOSEILabelAdapter
 
     builders = {
+        "meld_emotion7": lambda: MELDLabelAdapter(protocol="emotion7", **kwargs),
+        "cremad_emotion6": lambda: CREMADLabelAdapter(protocol="emotion6", **kwargs),
         "iemocap_erc6": lambda: IEMOCAPLabelAdapter(protocol="erc6", **kwargs),
         "iemocap_ser4": lambda: IEMOCAPLabelAdapter(protocol="ser4", **kwargs),
         "mosei_sentiment": lambda: MOSEILabelAdapter(protocol="sentiment", **kwargs),

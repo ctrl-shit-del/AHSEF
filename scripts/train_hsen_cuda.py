@@ -70,6 +70,7 @@ def main(argv: list[str] | None = None) -> int:
         loss_config=loss_config,
         model_overrides=overrides,
         feature_root=Path(args.feature_dir) if args.feature_dir else None,
+        standardize=trainer_config.standardize,
     )
     return 0
 

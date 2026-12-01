@@ -38,6 +38,26 @@ from src.preprocessing.core.base_adapter import BaseAdapter
 from src.preprocessing.emotion_mapping import MELD_EMOTIONS
 
 
+def repair_meld_text(text: str) -> str:
+    """Restore Windows-1252 punctuation that MELD's CSVs store as C1 controls.
+
+    The release is valid UTF-8, but about a quarter of its transcripts carry
+    U+0080-U+009F where cp1252 punctuation belongs ("company\\x92s" for
+    "company's"; \\x97 an em dash, \\x85 an ellipsis). A tokenizer drops or
+    mangles those controls. Each is decoded as the cp1252 byte it was; the five
+    code points cp1252 leaves undefined are kept unchanged.
+    """
+    repaired = []
+    for character in text:
+        if "\x80" <= character <= "\x9f":
+            try:
+                character = bytes([ord(character)]).decode("cp1252")
+            except UnicodeDecodeError:
+                pass
+        repaired.append(character)
+    return "".join(repaired)
+
+
 class MELDAdapter(BaseAdapter):
 
     DATASET_NAME = "MELD"
@@ -113,14 +133,55 @@ class MELDAdapter(BaseAdapter):
 
         video_file = video_directory / filename
 
-        if video_file.exists():
-            return video_file
+        if not video_file.exists():
+            return None
 
+        # Usable video means readable with at least one detected face, decided
+        # by ahsef_data/tools/meld_face_scan.py with the extractor's own
+        # decoding and detector. Without the scan, availability is unknown, so
+        # the clip is not offered as video rather than offered and then failed.
+        scan = self._face_scan(split)
+        entry = scan.get(f"dia{dialogue_id}_utt{utterance_id}") if scan else None
+        if entry is None or not entry.get("readable") or entry.get("faces", 0) < 1:
+            return None
+        return video_file
+
+    def _face_scan(self, split: str) -> dict:
+        cache = self.__dict__.setdefault("_face_scans", {})
+        if split not in cache:
+            import json
+
+            path = self.dataset_dir / f"{self.VIDEO_DIRECTORIES[split]}_faces.json"
+            cache[split] = json.loads(path.read_text()) if path.exists() else {}
+            if not cache[split]:
+                self.logger.warning(f"No face scan at {path}; MELD {split} video unavailable")
+        return cache[split]
+
+    def _find_audio(
+        self,
+        split: str,
+        dialogue_id: str,
+        utterance_id: str,
+    ) -> Optional[Path]:
+        """The 16 kHz mono WAV extracted from the utterance's MP4, if present.
+
+        MELD ships no separate audio; the WAVs are written next to each video
+        directory as ``<video_dir>_wav/`` by ahsef_data/tools/meld_extract_audio.py.
+        A clip whose MP4 is missing or unreadable has no WAV and so no audio.
+        """
+        audio_file = (
+            self.dataset_dir
+            / f"{self.VIDEO_DIRECTORIES[split]}_wav"
+            / f"dia{dialogue_id}_utt{utterance_id}.wav"
+        )
+        if audio_file.exists() and audio_file.stat().st_size > 44:
+            return audio_file
         return None
 
     def scan(self) -> List[EmotionRecord]:
 
         self.clear()
+        self.text_repairs = 0
 
         if not self.dataset_exists():
 
@@ -154,7 +215,9 @@ class MELDAdapter(BaseAdapter):
                 annotation_file,
                 "r",
                 encoding="utf-8",
-                errors="ignore",
+                # Strict: the release is valid UTF-8, and errors="ignore" would
+                # silently delete characters from transcripts if it ever wasn't.
+                errors="strict",
                 newline="",
             ) as f:
 
@@ -176,10 +239,13 @@ class MELDAdapter(BaseAdapter):
                         .strip()
                     )
 
-                    utterance = (
+                    raw_utterance = (
                         row.get("Utterance", "")
                         .strip()
                     )
+                    utterance = repair_meld_text(raw_utterance)
+                    if utterance != raw_utterance:
+                        self.text_repairs += 1
 
                     speaker = (
                         row.get("Speaker", "")
@@ -259,7 +325,20 @@ class MELDAdapter(BaseAdapter):
                     # Modalities
                     # -----------------------------------------
 
+                    audio_file = self._find_audio(
+                        split=split,
+                        dialogue_id=dialogue_id,
+                        utterance_id=utterance_id,
+                    )
+                    audio_path = (
+                        self.relative_path(audio_file)
+                        if audio_file is not None else None
+                    )
+
                     modalities = []
+
+                    if audio_path is not None:
+                        modalities.append("audio")
 
                     if video_path is not None:
                         modalities.append("video")
@@ -288,6 +367,8 @@ class MELDAdapter(BaseAdapter):
                         arousal=None,
 
                         dominance=None,
+
+                        audio_path=audio_path,
 
                         video_path=video_path,
 

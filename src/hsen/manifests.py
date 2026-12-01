@@ -105,6 +105,9 @@ class ManifestConfig:
     test_session: str = "Session5"
     validation_session: str = "Session4"
     source: str = str(STANDARDIZED_PATH)
+    #: The official partition shares speakers and that is the published
+    #: protocol (MELD). The audit records the overlap as a declared exception.
+    speaker_overlap_declared: bool = False
     #: Set at build time; recorded so a manifest names the code that made it.
     git_revision: str | None = field(default=None)
     built_at: str | None = field(default=None)
@@ -127,7 +130,27 @@ EXPERIMENTS: dict[str, ManifestConfig] = {
         experiment="mosei_emotion6", dataset="CMU-MOSEI",
         label_protocol="mosei_emotion6", split_policy="official_standard_partition",
     ),
+    # Built from a MELD-only standardized table: the full one is not on this
+    # machine, and regenerating it would rescan every other corpus.
+    "meld_emotion7": ManifestConfig(
+        experiment="meld_emotion7", dataset="MELD",
+        label_protocol="meld_emotion7", split_policy="official_standard_partition",
+        source="metadata/standardized_meld/standardized.parquet",
+        speaker_overlap_declared=True,
+    ),
+    # No official split exists; the actor-disjoint assignment is a recorded file
+    # (ahsef_data/tools/cremad_actor_split.py), read rather than recomputed.
+    "cremad_emotion6": ManifestConfig(
+        experiment="cremad_emotion6", dataset="CREMA-D",
+        label_protocol="cremad_emotion6", split_policy="recorded_actor_split",
+        source="metadata/standardized_cremad/standardized.parquet",
+    ),
 }
+
+#: Datasets whose speaker ids are real identities, so speaker independence is
+#: verified from the manifest rather than asserted.
+SPEAKER_VERIFIED_DATASETS = ("IEMOCAP", "CREMA-D")
+ACTOR_SPLIT_FILES = {"cremad_emotion6": Path("metadata/hsen/cremad_actor_split.json")}
 
 
 def git_revision() -> str | None:
@@ -236,7 +259,21 @@ def official_splits(frame: pd.DataFrame, config: ManifestConfig) -> pd.Series:
     return assignment
 
 
+def recorded_actor_splits(frame: pd.DataFrame, config: ManifestConfig) -> pd.Series:
+    """Assign rows by a recorded actor -> split file; every actor must be listed."""
+    path = ACTOR_SPLIT_FILES[config.experiment]
+    if not path.exists():
+        raise ManifestError(f"No recorded actor split at {path}")
+    actors = json.loads(path.read_text())["actors"]
+    speakers = frame["speaker"].astype(str)
+    unknown = sorted(set(speakers) - set(actors))
+    if unknown:
+        raise ManifestError(f"Actors missing from {path}: {unknown[:5]}")
+    return speakers.map(actors).astype("string")
+
+
 SPLIT_POLICIES = {
+    "recorded_actor_split": recorded_actor_splits,
     "iemocap_cross_session": iemocap_session_splits,
     "official_standard_partition": official_splits,
 }
@@ -327,8 +364,9 @@ def build(
         frames=frames,
         class_names=adapter.label_space().classes,
         modalities=MODALITY_PAYLOADS.get(config.dataset, DEFAULT_MODALITY_PAYLOADS),
-        speaker_check_required=config.dataset == "IEMOCAP",
+        speaker_check_required=config.dataset in SPEAKER_VERIFIED_DATASETS,
         cache_root=Path("experiments/hsen") / experiment / "features",
+        speaker_overlap_declared=config.speaker_overlap_declared,
     )
 
     summary = {

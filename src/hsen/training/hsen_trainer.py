@@ -101,6 +101,15 @@ class TrainerConfig:
     evaluate_test: bool = False
     max_train_batches: int | None = None   # sanity runs only
     max_eval_batches: int | None = None
+    #: Validation metric that picks best.pt and drives early stopping. None keeps
+    #: the protocol's primary metric. Error metrics (``*_mae``, ``*_rmse``) are
+    #: minimised; everything else is maximised.
+    select_metric: str | None = None
+    #: Modalities z-scored per dimension with training-split statistics, and
+    #: the feature root the caches were read from. Both are recorded here so
+    #: anything that rebuilds this run's inputs (export, scoring) can.
+    standardize: tuple = ()
+    feature_dir: str | None = None
 
     def __post_init__(self) -> None:
         self.output_root = Path(self.output_root)
@@ -275,7 +284,11 @@ class HSENTrainer:
         else:
             self.scaler = torch.cuda.amp.GradScaler()
 
-        self.primary = primary_metric_name(config.dataset, model_config.task)
+        self.primary = config.select_metric or primary_metric_name(config.dataset, model_config.task)
+        self.monitor_mode = "min" if self.primary.endswith(("_mae", "_rmse")) else "max"
+        if self.monitor_mode == "min" and config.scheduler == "plateau":
+            raise ValueError("The plateau scheduler steps in 'max' mode; it cannot "
+                             f"follow a minimised selection metric ({self.primary!r}).")
         # The checkpoint manager reads the metrics dict the validation pass
         # produces, and those keys are prefixed. Monitoring the bare name would
         # look up a key that is never present, score NaN every epoch, and leave
@@ -283,11 +296,11 @@ class HSENTrainer:
         # perfectly ordinary thing for an epoch to report.
         self.monitor_key = f"val_{self.primary}"
         self.checkpoints = HSENCheckpointManager(
-            config.run_dir / "checkpoints", monitor=self.monitor_key, mode="max",
+            config.run_dir / "checkpoints", monitor=self.monitor_key, mode=self.monitor_mode,
             record=self._run_record(),
         )
         self.stopper = EarlyStopping(
-            patience=config.patience, mode="max", monitor=self.primary,
+            patience=config.patience, mode=self.monitor_mode, monitor=self.primary,
             min_epochs=min(config.min_epochs, config.epochs),
         )
         self.history: list[dict] = []
@@ -527,6 +540,10 @@ class HSENTrainer:
             epoch_started = time.time()
             train_metrics = self.train_one_epoch(train_loader, epoch)
             validation_metrics = self.evaluate("validation", prefix="val_")
+            if self.monitor_key not in validation_metrics:
+                # A missing key scores NaN every epoch and best.pt is never written.
+                raise KeyError(f"Selection metric {self.monitor_key!r} is not among the "
+                               f"validation metrics; check --select_metric.")
 
             if self.scheduler is not None and config.scheduler == "plateau":
                 self.scheduler.step(validation_metrics.get(f"val_{self.primary}", 0.0))
@@ -551,7 +568,9 @@ class HSENTrainer:
                       f"{self.checkpoints.best_value:.4f}, checkpoint saved")
 
             state = self.stopper.update(
-                validation_metrics.get(f"val_{self.primary}", float("-inf")), epoch,
+                validation_metrics.get(f"val_{self.primary}",
+                                       float("-inf") if self.monitor_mode == "max" else float("inf")),
+                epoch,
             )
             if state.should_stop:
                 stop_reason = state.reason or "early stopping"
@@ -683,8 +702,12 @@ class HSENTrainer:
             f"  parameters      {counts['total']:,} total, {counts['trainable']:,} trainable",
             f"  optimizer       {self.config.optimizer} @ lr {self.config.learning_rate:g}, "
             f"{self.config.scheduler} schedule",
-            f"  loss            focal(gamma={self.loss_config.focal_gamma}) "
-            f"x{self.loss_config.lambda_cls} + val x{self.loss_config.lambda_valence} "
+            f"  loss            "
+            + (f"evidential(lambda_kl={self.loss_config.lambda_kl}, "
+               f"anneal={self.loss_config.kl_anneal_epochs})"
+               if self.loss_config.classification_loss == "evidential"
+               else f"focal(gamma={self.loss_config.focal_gamma})")
+            + f" x{self.loss_config.lambda_cls} + val x{self.loss_config.lambda_valence} "
             f"+ aro x{self.loss_config.lambda_arousal}",
             f"  primary metric  val_{self.primary}",
             "",

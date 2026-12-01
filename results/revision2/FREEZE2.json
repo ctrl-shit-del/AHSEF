@@ -1,0 +1,3077 @@
+{
+  "written": "2026-11-30T17:38:56+05:30",
+  "hypotheses": {
+    "H1": "informative CREMA-D and MELD pairs, seeds 45-47: imputation disagreement (k=10) advantage > confidence advantage; one-sided at alpha=0.025: lower bound of the pooled paired cluster-bootstrap 95% interval (2.5th percentile) > 0",
+    "H2": "same units: cascade routed accuracy (standalone anchor model + masked joint model, confidence routing) > masked joint routed accuracy (confidence routing); one-sided at alpha=0.025, same rule",
+    "H3": "same units: anchor-only gate (DynMM-style) vs confidence routing; two-sided",
+    "H4": "CREMA-D informative pairs, seeds 45-47: generative imputer (CVAE, K=100, mean KL) vs nearest-neighbour imputer (disagreement); two-sided",
+    "multiplicity": "Holm across H1-H4",
+    "budget": 0.25,
+    "resamples": 1000,
+    "random_draws": 2000,
+    "clusters": "CREMA-D: actor; MELD: dialogue",
+    "robustness": "seeds 45-46 on all corpora, pre-registered routers fitted on validation, reported with seeds 42-44"
+  },
+  "seeds": {
+    "cremad": [
+      45,
+      46,
+      47
+    ],
+    "meld": [
+      45,
+      46,
+      47
+    ],
+    "iemocap": [
+      45,
+      46
+    ],
+    "mosei": [
+      45,
+      46
+    ]
+  },
+  "environment": [
+    "a2a-sdk==1.3.1",
+    "absl-py==2.0.0",
+    "accelerate==1.15.0",
+    "access==1.1.10.post3",
+    "affine==3.0.1",
+    "aiofiles==25.1.0",
+    "aiohappyeyeballs==2.7.1",
+    "aiohttp==3.14.5",
+    "aiosignal==1.4.0",
+    "aiosqlite==0.22.1",
+    "alabaster==1.0.0",
+    "albucore==0.0.24",
+    "albumentations==2.0.8",
+    "ale-py==0.12.1",
+    "alembic==1.20.1",
+    "aliyun-python-sdk-core==2.16.1",
+    "aliyun-python-sdk-kms==2.16.5",
+    "altair==5.5.0",
+    "annotated-doc==0.0.5",
+    "annotated-types==0.8.0",
+    "antlr4-python3-runtime==4.9.3",
+    "anyio==4.15.1",
+    "anywidget==0.9.21",
+    "apsw==3.54.1.0",
+    "argon2-cffi==25.1.0",
+    "argon2-cffi-bindings==26.1.0",
+    "args==0.1.0",
+    "array_record==0.8.6",
+    "arrow==1.4.0",
+    "arviz==0.22.0",
+    "asn1crypto==1.5.1",
+    "astropy==7.2.3",
+    "astropy-iers-data==0.2026.10.19.0.52.1",
+    "asttokens==3.0.2",
+    "astunparse==1.6.3",
+    "async-lru==2.4.0",
+    "atpublic==5.1",
+    "attrs==26.1.0",
+    "audioop-lts==0.2.2",
+    "audioread==3.1.0",
+    "Authlib==1.9.1",
+    "autograd==1.9.1",
+    "babel==2.18.0",
+    "backcall==0.2.0",
+    "bayesian-optimization==3.4.0",
+    "beartype==0.23.1",
+    "beautifulsoup4==4.13.5",
+    "betterproto==2.0.0b7",
+    "bigframes==2.51.0",
+    "bigquery-magics==0.14.0",
+    "black==26.10.1",
+    "blake3==1.0.11",
+    "bleach==6.4.0",
+    "blinker==1.9.0",
+    "blis==1.3.3",
+    "blobfile==3.3.0",
+    "blosc2==4.14.1",
+    "bokeh==3.8.2",
+    "Boruta==0.4.3",
+    "boto3==1.44.4",
+    "botocore==1.44.4",
+    "Bottleneck==1.4.2",
+    "bqplot==0.12.47",
+    "branca==0.8.2",
+    "brotli==1.2.1",
+    "build==1.6.1",
+    "cachebox==5.2.3",
+    "CacheControl==0.14.4",
+    "cachetools==6.2.6",
+    "Cartopy==0.26.0",
+    "catalogue==2.0.10",
+    "catboost==1.2.10",
+    "category_encoders==2.11.2",
+    "certifi==2026.10.23",
+    "cesium==0.12.4",
+    "cffi==2.1.1",
+    "chardet==5.2.0",
+    "charset-normalizer==3.4.9",
+    "chex==0.1.90",
+    "clarabel==0.11.1",
+    "click==8.5.0",
+    "click-plugins==1.1.1.2",
+    "cligj==0.7.2",
+    "clint==0.5.1",
+    "cloudpathlib==0.26.0",
+    "cloudpickle==3.1.2",
+    "cmake==3.31.10",
+    "cmdstanpy==1.3.0",
+    "colorama==0.4.6",
+    "colorcet==3.2.1",
+    "coloredlogs==15.0.1",
+    "colorlog==6.12.0",
+    "colorlover==0.3.0",
+    "comm==0.2.3",
+    "community==1.0.0b1",
+    "confection==1.3.3",
+    "ConfigSpace==1.2.2",
+    "cons==0.4.7",
+    "contourpy==1.4.0",
+    "coverage==7.17.3",
+    "cpsat-logutils==1.0.0",
+    "cramjam==2.14.0",
+    "crcmod==1.7",
+    "cryptography==50.0.2",
+    "cucim-cu13==26.6.0",
+    "cuda-bindings==13.0.3",
+    "cuda-core==0.7.0",
+    "cuda-pathfinder==1.8.4",
+    "cuda-python==13.0.3",
+    "cuda-toolkit==13.0.2",
+    "cudf-cu13==26.6.0",
+    "cudf-polars-cu13==26.6.0",
+    "cufflinks==0.17.3",
+    "cuml-cu13==26.6.0",
+    "cupy-cuda13x==14.0.1",
+    "curl_cffi==0.16.3",
+    "cuvs-cu13==26.6.0",
+    "cvxopt==1.3.2",
+    "cvxpy==1.6.7",
+    "cycler==0.12.1",
+    "cyipopt==1.5.0",
+    "cymem==2.0.13",
+    "Cython==3.0.12",
+    "cytoolz==1.2.0",
+    "dacite==1.9.2",
+    "dask==2026.1.1",
+    "dask-cuda==26.6.0",
+    "dask-cudf-cu13==26.6.0",
+    "dask-expr==2.0.0",
+    "dask-jobqueue==0.9.0",
+    "dataclasses-json==0.6.7",
+    "dataproc-spark-connect==1.1.0",
+    "datasets==4.8.5",
+    "db-dtypes==1.9.0",
+    "dbus-python==1.3.2",
+    "deap==1.4.4",
+    "debugpy==1.8.15",
+    "decorator==5.3.1",
+    "deepdiff==9.1.0",
+    "defusedxml==0.7.1",
+    "Deprecated==3.0.1",
+    "deprecation==2.1.0",
+    "diffusers==0.42.0",
+    "dill==0.4.1",
+    "dipy==1.12.1",
+    "distributed==2026.1.1",
+    "distributed-ucxx-cu13==0.50.1",
+    "distro==1.9.0",
+    "dlib==20.0.1",
+    "dm-tree==0.1.10",
+    "dnspython==2.9.2",
+    "docker==7.2.0",
+    "docstring-to-markdown==0.17",
+    "docstring_parser==0.18.0",
+    "docutils==0.21.2",
+    "dopamine_rl==4.1.2",
+    "duckdb==1.3.2",
+    "earthengine-api==1.7.39",
+    "easydict==1.13",
+    "easyocr==1.7.2",
+    "editdistance==0.8.1",
+    "eerepr==0.1.3",
+    "einops==0.8.2",
+    "email-validator==2.4.0",
+    "emoji==2.16.0",
+    "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+    "entrypoints==0.4.2",
+    "esda==2.9.0",
+    "et_xmlfile==2.0.0",
+    "etils==1.14.0",
+    "etuples==0.3.10",
+    "execnb==0.3.4",
+    "Farama-Notifications==0.0.6",
+    "fastai==2.8.12",
+    "fastapi==0.141.1",
+    "fastcore==2.2.44",
+    "fastdownload==0.0.8",
+    "fastgit==0.1.5",
+    "fastjsonschema==2.22.2",
+    "fastprogress==1.1.6",
+    "fastspec==0.2.7",
+    "fasttext==0.9.3",
+    "fasttransform==0.0.5",
+    "fasttransport==0.0.4",
+    "fastuuid==0.14.0",
+    "featuretools==1.31.0",
+    "filelock==4.2.4",
+    "filetype==1.2.0",
+    "fiona==1.10.1",
+    "firebase-admin==6.9.0",
+    "Flask==3.1.3",
+    "flatbuffers==25.12.19",
+    "flax==0.12.12",
+    "folium==0.20.0",
+    "fonttools==4.67.0",
+    "formulaic==1.2.2",
+    "fqdn==1.6.0",
+    "frozendict==2.4.7",
+    "frozenlist==1.8.0",
+    "fsspec==2025.12.0",
+    "funasr==1.4.15",
+    "func_timeout==4.3.5",
+    "funcy==2.1",
+    "fury==0.11.0",
+    "future==1.0.0",
+    "fuzzywuzzy==0.18.0",
+    "gast==0.7.0",
+    "gatspy==0.3",
+    "gcsfs==2025.12.0",
+    "GDAL==3.8.4",
+    "gdown==5.2.2",
+    "geemap==0.38.9",
+    "gensim==4.4.0",
+    "geocoder==1.38.1",
+    "geographiclib==2.1",
+    "geojson==3.3.0",
+    "geopandas==1.2.0",
+    "geopy==2.4.1",
+    "gepa==0.1.4",
+    "ghapi==2.1.5",
+    "giddy==2.3.9",
+    "gin-config==0.5.0",
+    "glob2==0.7",
+    "google==3.0.0",
+    "google-adk==2.7.1",
+    "google-api-core==2.30.3",
+    "google-api-python-client==2.201.0",
+    "google-auth==2.49.0",
+    "google-auth-httplib2==0.4.4",
+    "google-auth-oauthlib==1.5.0",
+    "google-cloud-aiplatform==2.9.0",
+    "google-cloud-bigquery==3.46.2",
+    "google-cloud-bigquery-connection==1.23.0",
+    "google-cloud-core==2.8.0",
+    "google-cloud-dataproc==5.32.0",
+    "google-cloud-datastore==2.27.0",
+    "google-cloud-firestore==2.34.1",
+    "google-cloud-functions==1.25.0",
+    "google-cloud-language==2.22.0",
+    "google-cloud-monitoring==2.32.0",
+    "google-cloud-resource-manager==1.19.0",
+    "google-cloud-spanner==3.71.0",
+    "google-cloud-storage==3.17.1",
+    "google-cloud-storage-control==1.17.0",
+    "google-cloud-texttospeech==2.38.0",
+    "google-cloud-translate==3.28.0",
+    "google-cloud-videointelligence==2.21.0",
+    "google-cloud-vision==3.16.0",
+    "google-colab @ file:///colabtools/dist/google_colab-1.0.0.tar.gz",
+    "google-crc32c==1.9.0",
+    "google-genai==2.12.1",
+    "google-pasta==0.2.0",
+    "google-resumable-media==2.11.0",
+    "googleapis-common-protos==1.76.0",
+    "googledrivedownloader==1.1.0",
+    "gpxpy==1.6.2",
+    "gradio==6.30.0",
+    "gradio_client==2.7.2",
+    "grain==0.2.18",
+    "graphviz==0.21",
+    "groovy==0.1.2",
+    "grpc-google-iam-v1==0.14.6",
+    "grpc-interceptor==0.15.4",
+    "grpcio==1.85.1",
+    "grpcio-status==1.84.1",
+    "grpcio-tools==1.85.1",
+    "grpclib==0.4.9",
+    "gspread==6.2.1",
+    "gspread-dataframe==4.0.0",
+    "gym==0.26.2",
+    "gym-notices==0.1.0",
+    "gymnasium==1.2.0",
+    "gymnax==0.0.8",
+    "h11==0.16.0",
+    "h2==4.4.1",
+    "h2o==3.46.0.12",
+    "h5netcdf==1.8.1",
+    "h5py==3.14.0",
+    "haversine==2.9.0",
+    "hdbscan==0.8.44",
+    "hep_ml==0.8.0",
+    "hf-gradio==0.4.1",
+    "hf-xet==1.7.0",
+    "highspy==1.15.1",
+    "holidays==0.107",
+    "holoviews==1.23.2",
+    "hpack==4.2.0",
+    "hsemotion-onnx==0.3.1",
+    "html5lib==1.1",
+    "httpcore==1.0.9",
+    "httpcore2==2.16.0",
+    "httpimport==1.4.1",
+    "httplib2==0.32.0",
+    "httptools==0.9.0",
+    "httpx==0.28.1",
+    "httpx2==2.16.0",
+    "huggingface_hub==1.24.0",
+    "humanfriendly==10.0",
+    "humanize==4.16.0",
+    "hydra-core==1.3.8",
+    "hyperframe==6.1.0",
+    "hyperopt==0.3.0",
+    "ibis-framework==9.5.0",
+    "id==1.6.1",
+    "idna==3.20",
+    "igraph==1.0.0",
+    "ImageHash==4.3.2",
+    "ImageIO==2.38.1",
+    "imageio-ffmpeg==0.6.0",
+    "imagesize==2.0.1",
+    "imbalanced-learn==0.14.2",
+    "immutabledict==4.3.1",
+    "importlib_metadata==8.9.0",
+    "importlib_resources==7.1.0",
+    "imutils==0.5.4",
+    "in-toto-attestation==0.9.3",
+    "inequality==1.1.2",
+    "inflect==7.6.0",
+    "iniconfig==2.3.1",
+    "intel-cmplr-lib-ur==2025.3.3",
+    "intel-openmp==2025.3.3",
+    "interface_meta==2.0.1",
+    "ipyevents==2.0.4",
+    "ipyfilechooser==0.6.0",
+    "ipykernel==6.17.1",
+    "ipyleaflet==0.20.0",
+    "ipympl==0.10.0",
+    "ipyparallel==8.8.0",
+    "ipython==7.34.0",
+    "ipython-genutils==0.2.0",
+    "ipython-sql==0.5.0",
+    "ipython_pygments_lexers==1.1.1",
+    "ipywidgets==8.1.5",
+    "isoduration==20.11.0",
+    "isoweek==1.3.3",
+    "itsdangerous==2.2.0",
+    "jaconv==0.5.0",
+    "jamo==0.4.1",
+    "janome==0.5.2",
+    "jaraco.classes==3.4.0",
+    "jaraco.context==6.1.2",
+    "jaraco.functools==4.6.0",
+    "jax==0.11.1",
+    "jax-cuda13-pjrt==0.11.1",
+    "jax-cuda13-plugin==0.11.1",
+    "jaxlib==0.11.1",
+    "jedi==0.20.1",
+    "jeepney==0.9.0",
+    "jieba==0.42.1",
+    "Jinja2==3.1.6",
+    "jiter==0.10.0",
+    "jmespath==1.1.0",
+    "joblib==1.6.0",
+    "joserfc==1.7.7",
+    "json-rpc==1.15.0",
+    "json5==0.17.3",
+    "jsonpatch==1.36",
+    "jsonpickle==4.1.4",
+    "jsonpointer==3.4",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "jupyter-console==6.6.3",
+    "jupyter-events==0.12.1",
+    "jupyter-leaflet==0.20.0",
+    "jupyter-lsp==2.3.1",
+    "jupyter_client==7.4.9",
+    "jupyter_core==5.9.1",
+    "jupyter_kernel_gateway @ git+https://github.com/googlecolab/kernel_gateway@b134e9945df25c2dcb98ade9129399be10788671",
+    "jupyter_server==2.12.5",
+    "jupyter_server_proxy==4.6.1",
+    "jupyter_server_terminals==0.5.4",
+    "jupyterlab==4.5.11",
+    "jupyterlab-lsp==5.3.0",
+    "jupyterlab_pygments==0.3.0",
+    "jupyterlab_server==2.28.1",
+    "jupyterlab_widgets==3.0.17",
+    "jupytext==1.19.6",
+    "kaggle==2.0.2",
+    "kaggle-environments==1.32.2",
+    "kagglehub==1.0.3",
+    "kagglesdk==0.1.38",
+    "kaldiio==2.18.1",
+    "keras==3.13.2",
+    "keras-core==0.1.7",
+    "keras-cv==0.9.0",
+    "keras-hub==0.26.0",
+    "keras-nlp==0.26.0",
+    "keras-tuner==1.4.8",
+    "keyring==25.7.0",
+    "keyrings.google-artifactregistry-auth==1.1.2",
+    "kiwisolver==1.5.1",
+    "kornia==0.9.2",
+    "kornia_rs==0.2.0",
+    "kt-legacy==1.0.5",
+    "langchain==1.4.7",
+    "langchain-core==1.7.0",
+    "langchain-protocol==0.0.20",
+    "langgraph==1.2.17",
+    "langgraph-checkpoint==4.3.0",
+    "langgraph-prebuilt==1.1.1",
+    "langgraph-sdk==0.4.9",
+    "langid==1.1.6",
+    "langsmith==0.14.12",
+    "lark==1.3.1",
+    "launchpadlib==1.11.0",
+    "lazr.restfulclient==0.14.6",
+    "lazr.uri==1.0.6",
+    "lazy-loader==0.6",
+    "learntools @ git+https://github.com/Kaggle/learntools@e9ba66dc899d3e17b80d3a1b9a5d29f430d310cb",
+    "libclang==18.1.1",
+    "libcudf-cu13==26.6.0",
+    "libcugraph-cu13==26.6.0",
+    "libcuml-cu13==26.6.0",
+    "libcuvs-cu13==26.6.0",
+    "libkvikio-cu13==26.6.0",
+    "libnvforest-cu13==26.6.0",
+    "libpysal==4.14.1",
+    "libraft-cu13==26.6.0",
+    "librapidsmpf-cu13==26.6.0",
+    "librmm-cu13==26.6.0",
+    "librosa==0.11.0",
+    "libucx-cu13==1.20.1",
+    "libucxx-cu13==0.50.0",
+    "lightgbm==4.6.0",
+    "lightning-utilities==0.15.3",
+    "lime==0.2.0.1",
+    "line_profiler==5.1.0",
+    "linkify-it-py==2.2.0",
+    "litellm==1.109.1",
+    "llvmlite==0.44.0",
+    "lml==0.2.0",
+    "locket==1.0.0",
+    "logical-unification==0.4.7",
+    "lxml==6.1.3",
+    "lz4==4.4.5",
+    "Mako==1.4.3",
+    "mamba==0.11.3",
+    "mapclassify==2.10.0",
+    "Markdown==3.11.2",
+    "markdown-it-py==4.2.0",
+    "MarkupSafe==3.0.4",
+    "marshmallow==3.26.2",
+    "matplotlib==3.10.9",
+    "matplotlib-inline==0.2.2",
+    "matplotlib-venn==1.1.2",
+    "mdit-py-plugins==0.6.1",
+    "mdurl==0.1.2",
+    "mgwr==2.2.1",
+    "minify_html==0.18.1",
+    "miniKanren==1.0.5",
+    "missingno==0.5.2",
+    "mistune==0.8.4",
+    "mizani==0.13.5",
+    "mkl==2025.3.1",
+    "ml_collections==1.1.0",
+    "ml_dtypes==0.6.0",
+    "mlcrate==0.2.0",
+    "mlxtend==0.23.4",
+    "mmh3==5.3.1",
+    "mne==1.13.2",
+    "model-signing==1.1.1",
+    "modelscope==1.40.0",
+    "modelscope-hub==0.7.2",
+    "momepy==0.11.0",
+    "moocore==0.3.2",
+    "more-itertools==10.8.0",
+    "moviepy==1.0.3",
+    "mpld3==0.5.12",
+    "mpmath==1.3.0",
+    "msgpack==1.2.3",
+    "multidict==7.2.0",
+    "multimethod==1.12",
+    "multipledispatch==1.0.0",
+    "multiprocess==0.70.19",
+    "multitasking==0.0.13",
+    "murmurhash==1.0.15",
+    "music21==9.9.2",
+    "mypy_extensions==1.2.0",
+    "namex==0.1.0",
+    "narwhals==2.27.1",
+    "natsort==8.4.0",
+    "nbclassic==1.3.3",
+    "nbclient==0.5.13",
+    "nbconvert==6.4.5",
+    "nbdev==3.3.29",
+    "nbformat==5.11.1",
+    "ndindex==1.10.1",
+    "nest-asyncio==1.6.0",
+    "networkx==3.7",
+    "nh3==0.3.7",
+    "nibabel==5.4.2",
+    "nilearn==0.14.1",
+    "ninja==1.13.2",
+    "nltk==3.9.1",
+    "notebook==6.5.7",
+    "notebook_shim==0.2.4",
+    "numba==0.61.2",
+    "numba-cuda==0.28.2",
+    "numexpr==2.14.2",
+    "numpy==2.1.3",
+    "nvforest-cu13==26.6.0",
+    "nvidia-cublas==13.1.0.3",
+    "nvidia-cublas-cu12==12.9.2.10",
+    "nvidia-cuda-cccl==13.0.85",
+    "nvidia-cuda-crt==13.4.92",
+    "nvidia-cuda-cupti==13.0.85",
+    "nvidia-cuda-cupti-cu12==12.9.79",
+    "nvidia-cuda-nvcc==13.0.88",
+    "nvidia-cuda-nvcc-cu12==12.9.86",
+    "nvidia-cuda-nvrtc==13.0.88",
+    "nvidia-cuda-nvrtc-cu12==12.9.86",
+    "nvidia-cuda-runtime==13.0.96",
+    "nvidia-cuda-runtime-cu12==12.9.79",
+    "nvidia-cudnn-cu12==9.27.0.42",
+    "nvidia-cudnn-cu13==9.19.0.56",
+    "nvidia-cufft==12.0.0.61",
+    "nvidia-cufft-cu12==11.4.1.4",
+    "nvidia-cufile==1.15.1.6",
+    "nvidia-curand==10.4.0.35",
+    "nvidia-curand-cu12==10.3.10.19",
+    "nvidia-cusolver==12.0.4.66",
+    "nvidia-cusolver-cu12==11.7.5.82",
+    "nvidia-cusparse==12.6.3.3",
+    "nvidia-cusparse-cu12==12.5.10.65",
+    "nvidia-cusparselt-cu13==0.8.0",
+    "nvidia-libnvcomp-cu13==5.2.0.13",
+    "nvidia-ml-py==13.615.71",
+    "nvidia-nccl-cu12==2.32.3",
+    "nvidia-nccl-cu13==2.28.9",
+    "nvidia-nvimgcodec-cu13==0.8.0.22",
+    "nvidia-nvjitlink==13.0.88",
+    "nvidia-nvjitlink-cu12==12.9.86",
+    "nvidia-nvshmem-cu13==3.4.5",
+    "nvidia-nvtx==13.0.85",
+    "nvidia-nvvm==13.0.88",
+    "nvtx==0.2.16",
+    "nx-cugraph-cu13==26.6.0",
+    "oauth2client==4.1.3",
+    "oauthlib==3.3.1",
+    "odfpy==1.4.1",
+    "olefile==0.47",
+    "omegaconf==2.3.1",
+    "onemkl-license==2025.3.1",
+    "onnx==1.23.1",
+    "onnxruntime==1.23.2",
+    "open-spiel==2.0.1",
+    "openai==2.54.0",
+    "opencv-contrib-python==4.14.0.94",
+    "opencv-python==4.13.0.92",
+    "opencv-python-headless==4.14.0.94",
+    "openpyxl==3.1.5",
+    "openslide-bin==4.0.1.2",
+    "openslide-python==1.4.7",
+    "opentelemetry-api==1.42.1",
+    "opentelemetry-resourcedetector-gcp==1.14.0",
+    "opentelemetry-sdk==1.42.1",
+    "opentelemetry-semantic-conventions==0.63b1",
+    "opt_einsum==3.4.0",
+    "optax==0.2.8",
+    "optree==0.20.0",
+    "optuna==5.1.0",
+    "orbax-checkpoint==0.12.8",
+    "orderly-set==5.5.0",
+    "orjson==3.13.0",
+    "orloge==1.0.0",
+    "ormsgpack==1.13.0",
+    "osqp==1.1.3",
+    "oss2==2.19.1",
+    "overrides==7.7.0",
+    "packaging==26.3",
+    "pandas==2.3.3",
+    "pandas-datareader==0.11.1",
+    "pandas-gbq==0.30.0",
+    "pandas-profiling==3.6.6",
+    "pandas-stubs==2.2.3.250527",
+    "pandasql==0.7.3",
+    "pandocfilters==1.5.1",
+    "panel==1.9.4",
+    "panel-material-ui==0.16.6",
+    "papermill==2.7.0",
+    "param==2.4.2",
+    "parso==0.8.7",
+    "parsy==2.2",
+    "partd==1.4.2",
+    "path==17.1.1",
+    "path.py==12.5.0",
+    "pathlib_abc==0.5.2",
+    "pathos==0.3.5",
+    "pathspec==1.1.1",
+    "patsy==1.0.3",
+    "pdf2image==1.17.0",
+    "peewee==4.5.3",
+    "peft==0.21.2",
+    "pettingzoo==1.24.0",
+    "pexpect==4.9.0",
+    "phik==0.12.5",
+    "pickleshare==0.7.5",
+    "pillow==12.2.0",
+    "platformdirs==4.13.5",
+    "plotly==5.24.1",
+    "plotly-express==0.4.1",
+    "plotnine==0.14.5",
+    "pluggy==1.7.0",
+    "plum-dispatch==2.9.0",
+    "pointpats==2.5.5",
+    "pokerkit==0.6.3",
+    "polars==1.35.2",
+    "polars-runtime-32==1.35.2",
+    "pooch==1.9.0",
+    "portpicker==1.6.0",
+    "POT==0.9.7.post1",
+    "pox==0.3.7",
+    "ppft==1.7.8",
+    "preshed==3.0.13",
+    "prettytable==3.18.0",
+    "proglog==0.1.12",
+    "progressbar2==4.5.0",
+    "prometheus_client==0.26.0",
+    "promise==2.3",
+    "prompt_toolkit==3.0.53",
+    "propcache==0.5.4",
+    "prophet==1.5.0",
+    "proto-plus==1.29.0",
+    "protobuf==7.36.2",
+    "psutil==5.9.5",
+    "psycopg2==2.9.13",
+    "psygnal==0.16.1",
+    "ptyprocess==0.7.0",
+    "pudb==2026.1",
+    "PuLP==4.2.0",
+    "puremagic==2.3.0",
+    "py-cpuinfo==9.0.0",
+    "py4j==0.10.9.9",
+    "pyaml==26.7.0",
+    "PyArabic==0.6.15",
+    "pyarrow==25.0.1",
+    "pyasn1==0.6.4",
+    "pyasn1_modules==0.4.2",
+    "pybind11==3.1.0",
+    "pycairo==1.29.2",
+    "pyclipper==1.4.0",
+    "pycocotools==2.0.11",
+    "pycparser==3.12",
+    "pycryptodome==4.5.0",
+    "pycryptodomex==3.24.1",
+    "pycuda==2026.1",
+    "pydantic==2.14.1",
+    "pydantic-settings==2.16.3",
+    "pydantic_core==2.50.1",
+    "pydata-google-auth==1.9.1",
+    "pydicom==3.0.2",
+    "pydot==4.0.1",
+    "pydotplus==2.0.2",
+    "PyDrive2==1.21.1",
+    "pydub==0.25.1",
+    "pyemd==2.0.0",
+    "pyerfa==2.0.1.5",
+    "pyexcel-io==0.6.8",
+    "pyexcel-ods==0.6.0",
+    "pygame==2.6.1",
+    "pygit2==1.20.1",
+    "pygltflib==1.16.5",
+    "Pygments==2.21.0",
+    "PyGObject==3.48.2",
+    "pyiceberg==0.12.0",
+    "pyjson5==2.0.1",
+    "PyJWT==2.15.1",
+    "pyLDAvis==3.4.1",
+    "pylibcudf-cu13==26.6.0",
+    "pylibcugraph-cu13==26.6.0",
+    "pylibraft-cu13==26.6.0",
+    "pymc==5.28.5",
+    "pymongo==4.20.0",
+    "Pympler==1.1",
+    "pynndescent==0.6.0",
+    "pyogrio==0.13.0",
+    "pyomo==6.10.1",
+    "PyOpenGL==3.1.10",
+    "pyOpenSSL==26.4.0",
+    "pyparsing==3.3.3",
+    "pypdf==7.1.0",
+    "pyperclip==1.11.0",
+    "pyproj==3.8.0",
+    "pyproject_hooks==1.3.3",
+    "pyroaring==1.2.0",
+    "pysal==25.7",
+    "pyshp==3.1.6",
+    "PySocks==1.7.1",
+    "pyspark==4.0.4",
+    "pytensor==2.38.3",
+    "pytesseract==0.3.13",
+    "pytest==9.1.1",
+    "python-apt==0.0.0",
+    "python-bidi==0.6.12",
+    "python-box==7.4.1",
+    "python-dateutil==2.9.0.post0",
+    "python-dotenv==1.2.4",
+    "python-fasthtml==0.14.14",
+    "python-json-logger==4.2.0",
+    "python-louvain==0.16",
+    "python-lsp-jsonrpc==1.1.2",
+    "python-lsp-server==1.15.0",
+    "python-multipart==0.0.32",
+    "python-slugify==9.1.3",
+    "python-snappy==0.7.3",
+    "python-utils==4.1.4",
+    "pytokens==0.4.1",
+    "pytools==2026.1.1",
+    "pytorch-ignite==0.5.5",
+    "pytorch-lightning==2.6.6",
+    "pytz==2025.2",
+    "PyUpSet==0.1.1.post7",
+    "pyviz_comms==3.0.6",
+    "PyWavelets==1.10.0",
+    "PyYAML==6.0.2",
+    "pyzmq==27.0.2",
+    "qgrid==1.3.1",
+    "qtconsole==5.7.2",
+    "QtPy==2.4.3",
+    "quantecon==0.13.1",
+    "raft-dask-cu13==26.6.0",
+    "RapidFuzz==3.14.6",
+    "rapids-dask-dependency==26.6.0",
+    "rapids-logger==0.2.3",
+    "rapidsmpf-cu13==26.6.0",
+    "rasterio==1.5.2",
+    "rasterstats==0.21.0",
+    "ratelim==0.1.6",
+    "ray==2.60.0",
+    "referencing==0.37.0",
+    "regex==2025.11.3",
+    "requests==2.34.2",
+    "requests-oauthlib==2.0.0",
+    "requests-toolbelt==1.0.0",
+    "requirements-parser==0.9.0",
+    "rfc3161-client==1.0.9",
+    "rfc3339-validator==0.1.4",
+    "rfc3986-validator==0.1.1",
+    "rfc3987-syntax==1.1.0",
+    "rfc8785==0.1.4",
+    "rgf-python==3.12.0",
+    "rich==13.9.4",
+    "rmm-cu13==26.6.0",
+    "roman-numerals==4.1.0",
+    "roman-numerals-py==4.1.0",
+    "rouge_score==0.1.2",
+    "rpds-py==2026.9.1",
+    "rpy2==3.5.17",
+    "rsa==4.9.1",
+    "rtree==1.4.1",
+    "ruamel.yaml==0.19.1",
+    "s3fs==0.4.2",
+    "s3transfer==0.19.3",
+    "safehttpx==0.1.7",
+    "safetensors==0.8.0",
+    "scikit-image==0.25.2",
+    "scikit-learn==1.7.2",
+    "scikit-multilearn==0.2.0",
+    "scikit-optimize==0.10.2",
+    "scikit-plot==0.3.7",
+    "scikit-surprise==1.1.5",
+    "scipy==1.15.3",
+    "scooby==0.12.0",
+    "scs==3.3.1",
+    "seaborn==0.13.2",
+    "SecretStorage==3.5.0",
+    "securesystemslib==1.6.0",
+    "segment_anything @ git+https://github.com/facebookresearch/segment-anything.git@dca509fe793f601edb92606367a655c15ac00fdf",
+    "segregation==2.5.4",
+    "semantic-version==2.10.0",
+    "Send2Trash==2.1.0",
+    "sentence-transformers==5.7.0",
+    "sentencepiece==0.2.2",
+    "sentry-sdk==2.73.0",
+    "setuptools==81.0.0",
+    "shap==0.54.1",
+    "shapely==2.2.0",
+    "shellingham==1.5.4",
+    "Shimmy==2.0.1",
+    "sigstore==4.5.1",
+    "sigstore-models==0.0.6",
+    "sigstore-rekor-types==0.0.18",
+    "simpervisor==1.0.0",
+    "simple-parsing==0.1.9",
+    "simpleitk==2.5.7",
+    "simplejson==4.2.0",
+    "simsimd==6.5.16",
+    "siphash24==1.9",
+    "six==1.17.0",
+    "sklearn-compat==0.1.6",
+    "sklearn-pandas==2.2.0",
+    "slicer==0.0.8",
+    "smart_open==8.0.4",
+    "sniffio==1.3.1",
+    "snowballstemmer==3.1.1",
+    "sortedcontainers==2.4.0",
+    "soundfile==0.14.0",
+    "soupsieve==3.0.4",
+    "soxr==1.1.0",
+    "spacy==3.8.16",
+    "spacy-legacy==3.0.12",
+    "spacy-loggers==1.0.5",
+    "spaghetti==1.7.6",
+    "spanner-graph-notebook==1.1.11",
+    "spglm==1.1.0",
+    "Sphinx==8.2.3",
+    "sphinxcontrib-applehelp==2.0.0",
+    "sphinxcontrib-devhelp==2.0.0",
+    "sphinxcontrib-htmlhelp==2.1.0",
+    "sphinxcontrib-jsmath==2.0.0",
+    "sphinxcontrib-qthelp==2.0.0",
+    "sphinxcontrib-serializinghtml==2.0.0",
+    "spint==1.1.0",
+    "splot==1.1.7",
+    "spopt==0.7.0",
+    "spreg==1.9.0",
+    "SQLAlchemy==2.1.6",
+    "sqlglot==25.20.2",
+    "sqlparse==0.6.0",
+    "squarify==0.4.5",
+    "srsly==2.5.4",
+    "standard-aifc==3.13.0",
+    "standard-chunk==3.13.0",
+    "standard-sunau==3.13.0",
+    "stanio==0.5.1",
+    "starlette==1.9.0",
+    "statsmodels==0.15.0",
+    "stopit==1.1.2",
+    "strictyaml==1.7.3",
+    "stringzilla==5.3.1",
+    "stumpy==1.14.1",
+    "sympy==1.14.0",
+    "tables==3.10.2",
+    "tabulate==0.9.0",
+    "tbb==2022.3.1",
+    "tblib==3.2.2",
+    "tcmlib==1.6.0",
+    "tenacity==9.1.4",
+    "tensorboard==2.21.0",
+    "tensorboard-data-server==0.7.2",
+    "tensorboardX==2.6.5",
+    "tensorflow==2.21.0",
+    "tensorflow-datasets==4.9.10",
+    "tensorflow-hub==0.16.1",
+    "tensorflow-metadata==1.21.0",
+    "tensorflow-probability==0.25.0",
+    "tensorflow-text==2.21.1",
+    "tensorstore==0.1.85",
+    "termcolor==3.3.0",
+    "terminado==0.18.1",
+    "testpath==0.6.0",
+    "text-unidecode==1.3",
+    "textblob==0.19.0",
+    "texttable==1.7.3",
+    "tf-slim==1.1.0",
+    "tf_keras==2.21.0",
+    "thinc==8.3.13",
+    "threadpoolctl==3.7.0",
+    "tifffile==2026.10.15",
+    "tiktoken==0.14.0",
+    "timm==1.0.30",
+    "tinycss2==1.5.1",
+    "tobler==0.14.0",
+    "tokenizers==0.23.3",
+    "toml==0.10.2",
+    "tomlkit==0.14.0",
+    "toolz==0.12.1",
+    "torch==2.11.0+cu130",
+    "torch-complex==0.4.4",
+    "torchao==0.10.0",
+    "torchaudio==2.11.0+cu130",
+    "torchcodec==0.11.0+cu130",
+    "torchdata==0.11.0",
+    "torchinfo==1.8.0",
+    "torchmetrics==1.9.0",
+    "torchsummary==1.5.1",
+    "torchtune==0.6.1",
+    "torchvision==0.26.0+cu130",
+    "tornado==6.5.7",
+    "TPOT==1.1.0",
+    "tqdm==4.68.2",
+    "traitlets==5.16.1",
+    "traittypes==0.2.3",
+    "transformers==5.17.0",
+    "treelite==4.8.0",
+    "treescope==0.1.10",
+    "triton==3.6.0",
+    "truststore==0.10.5",
+    "trx-python==0.6",
+    "tsfresh==0.21.2",
+    "tuf==7.0.1",
+    "tweepy==4.17.0",
+    "typeguard==4.6.0",
+    "typer==0.27.3",
+    "types-pytz==2026.5.0.20261006",
+    "types-setuptools==84.0.0.20261006",
+    "typing-inspect==0.9.0",
+    "typing-inspection==0.4.4",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.5",
+    "tzlocal==5.4.5",
+    "ucxx-cu13==0.50.0",
+    "ujson==6.1.0",
+    "umap-learn==0.5.12",
+    "umf==1.0.3",
+    "universal_pathlib==0.3.10",
+    "update_checker==1.0.1",
+    "uri-template==1.3.0",
+    "uritemplate==4.2.0",
+    "urllib3==2.8.0",
+    "urwid==5.1.3",
+    "urwid_readline==0.15.1",
+    "uuid_utils==0.18.0",
+    "uvicorn==0.54.0",
+    "uvloop==0.23.0",
+    "vega-datasets==0.9.0",
+    "visions==0.8.1",
+    "vtk==9.7.2",
+    "wadllib==1.3.6",
+    "Wand==0.7.2",
+    "wandb==0.28.1",
+    "wasabi==1.1.3",
+    "watchdog==6.0.0",
+    "watchfiles==1.3.0",
+    "wavio==0.0.9",
+    "wcwidth==0.9.3",
+    "weasel==1.0.0",
+    "webcolors==25.10.0",
+    "webencodings==0.6.1",
+    "websocket-client==1.9.2",
+    "websockets==15.0.1",
+    "Werkzeug==3.1.9",
+    "wheel==0.48.0",
+    "widgetsnbextension==4.0.16",
+    "woodwork==0.31.0",
+    "wordcloud==1.9.6",
+    "wrapt==2.5.1",
+    "xarray==2025.12.0",
+    "xarray-einstats==0.11.0",
+    "xee==0.1.2",
+    "xgboost==3.4.1",
+    "xlrd==2.0.2",
+    "xvfbwrapper==0.2.38",
+    "xxhash==4.0.2",
+    "xyzservices==2026.9.1",
+    "yarl==1.25.1",
+    "ydata-profiling==4.18.4",
+    "ydf==0.15.0",
+    "ydf_tf==2.21.0",
+    "yellowbrick==1.5",
+    "yfinance==0.2.66",
+    "zict==3.0.0",
+    "zipp==4.1.2",
+    "zstandard==0.25.0"
+  ],
+  "entries": [
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed45/checkpoints/best.pt",
+      "sha256": "1c0068a3a75566f54030f37fdfc72972a46db40b435b47b97d684759c8049a42"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed45/run_summary.json",
+      "sha256": "9b30ce27ca7f5bbe032eaa8d597c8fb72579aa7ed5d919d8cb604a6ea09b928f"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed45/subset_predictions_validation.parquet",
+      "sha256": "2905c3cbbab287fc905c2d370b11d34f8fbc51b410bac9d01a04a28247c2f201"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed45/checkpoints/best.pt",
+      "sha256": "d1e43a5814a20480e2c2e9c3e88a65638bd6ae37e9f2a41ea06e8339a147e107"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed45/run_summary.json",
+      "sha256": "039f9bfacf4ccd422ea5e2566be390037224b239d6e68a717fca2e01ff2be703"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed45/subset_predictions_validation.parquet",
+      "sha256": "6975a282ebaf64ce45e9d2bae51a040a4adc780d42581da1447315dfc1cdc775"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed45/checkpoints/best.pt",
+      "sha256": "0ef5373ca55d2168432892fc2c02903c3110d12690a9b1b70bd399473b8adc75"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed45/run_summary.json",
+      "sha256": "5f562f6c16629166937d371f00e96c81487275bd5913aa3db36a18571e904c45"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed45/subset_predictions_validation.parquet",
+      "sha256": "e00459ab439258f23d81af6ac8b64fe75a996ed09044af24213b955b3818dbde"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed45/checkpoints/best.pt",
+      "sha256": "c29239896c7bf7d61e4a4bdd283de2b82e4e61f03cecd21fbdc615d4cf322f8c"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed45/run_summary.json",
+      "sha256": "2b847a4e14dd5a23f4127854022a4b7b936473c4e3bb05230cce8228f7952e16"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed45/subset_predictions_validation.parquet",
+      "sha256": "1ec908a1490ee914fa89e54da519dfcb56eaae95cd68b5e5d30beb68bcf51e57"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed46/checkpoints/best.pt",
+      "sha256": "8317c173e29fe32be53a528976c05554a1ee2baaba91d345f5313fb8714fda0b"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed46/run_summary.json",
+      "sha256": "033d397aeeb9de8d527a97735397932580d4673cde99a8d0c419bc786c4a3dab"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed46/subset_predictions_validation.parquet",
+      "sha256": "a3dbfc0354e19d14cfce791e4e8c4269828ab538a81cb94aa5017c5d82c13f6a"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed46/checkpoints/best.pt",
+      "sha256": "f6afc38beba74743fb2b2ec60457e2d97f2fdeae8b4669d250b033d24ad528eb"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed46/run_summary.json",
+      "sha256": "22919ae88037b86ea295526a6c22b47916aa762b7e48155db1f4104dcc64b771"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed46/subset_predictions_validation.parquet",
+      "sha256": "c2a203ca3e5b71a195fb8d4043513c00262bccd5d6776b99a7edc3f2a2b5f2bd"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed46/checkpoints/best.pt",
+      "sha256": "d56b66204444894f431bae6a2041adc2aef9900216f6db75d63983e8de385499"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed46/run_summary.json",
+      "sha256": "735068645c71def35f624487fad189114928316e3d1a26b578c34c92d5d58151"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed46/subset_predictions_validation.parquet",
+      "sha256": "c0078eaba06e6d6866aab0213a7efb48699d10d7272167b24bfa30466cc5e969"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed46/checkpoints/best.pt",
+      "sha256": "7fe963c9f8b28649e14d5c80becf317c888084e5907affc92a4ece24ac4f0db2"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed46/run_summary.json",
+      "sha256": "63fcc85fa0338623469ee7b22805a611e928e3eb5fb82f2f8f744d2a21ffa05a"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed46/subset_predictions_validation.parquet",
+      "sha256": "a9db528900b8f7c33dd4f7eb64a3d6c6f905826f362d0b1ff473e37159c76fb6"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed47/checkpoints/best.pt",
+      "sha256": "6b0754eabcc50b2c8030550b974b7154f109d2ac9308c1a7a7dacec3b687da35"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed47/run_summary.json",
+      "sha256": "d0fa0e9933724602919b0ce7ca2ec6415fc5828ee57c0420f87a6ae7f5bcad4c"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cp3_cremad_mask30_seed47/subset_predictions_validation.parquet",
+      "sha256": "cf0c470a993edbf05e1f5abbc10c2da93df1d666435249aa2535c68e50fa42bd"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed47/checkpoints/best.pt",
+      "sha256": "23c6e62978d35b040afabb5d622dfcf191c21c5afb222d4a47308a25caa7ca38"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed47/run_summary.json",
+      "sha256": "e7ac68415e9d2e78f489d0ae0f8e65ab4e420dccd3a55fcc59243f856508181e"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_video_base_seed47/subset_predictions_validation.parquet",
+      "sha256": "ce0b555a57e395fe0fd5f575b0d73c65fc019fbbe9a4e3966179c09a73b281aa"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed47/checkpoints/best.pt",
+      "sha256": "8bd68dd5a27994ee7d967e1ff2b9f4e423843b2a778adcd5e52063fb5e0589ad"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed47/run_summary.json",
+      "sha256": "a1f022087e368604b7649d9f832aa94b2d43f3065105340cca466beba9a75ebf"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_audio_base_seed47/subset_predictions_validation.parquet",
+      "sha256": "9387db06980a3d53316c369d145e6695a42aa55b50548c6ce2bb3e8555c8e34f"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed47/checkpoints/best.pt",
+      "sha256": "8414d308b60a958fb24918c39977068397cae2c1abccb2396ddf8eb53953678e"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed47/run_summary.json",
+      "sha256": "7d57015d79942f07370052e68c399ff7b6fc40625d5bf3020e6bfbc2087e46b9"
+    },
+    {
+      "file": "results/hsen/cremad_emotion6/cremad_video_base_seed47/subset_predictions_validation.parquet",
+      "sha256": "87b74498c65af3afb0e777c55b7d630303f779bd4807b180c9102da2bf127671"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed45/checkpoints/best.pt",
+      "sha256": "0a8d930fe1d714a4e7c8db3e9e232be397bdae5143e42eabb42fb99ebf8819d9"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed45/run_summary.json",
+      "sha256": "d0fd6224660e5e7f5e52daf7aa80c4ff36e0c0a72fb5db467529651508508ace"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed45/subset_predictions_validation.parquet",
+      "sha256": "d40ea5e9db945c9942546c8e9f5b21fa4f494408723dbb885a7776827d3a8a73"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed45/checkpoints/best.pt",
+      "sha256": "8e8e817f30c8888cefb6b5de0d1b3ecaf2f1a6e5307ff61d0433dc6e38813e52"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed45/run_summary.json",
+      "sha256": "e95d812a0df65c9fc72c818951948ca29ecf03ffaa0f8818ce08ab4cb8255b3d"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed45/subset_predictions_validation.parquet",
+      "sha256": "238f8377e86521bc0bb3b912429421a1289e98ec6dccd53cf22496f6503ba4a1"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed45/checkpoints/best.pt",
+      "sha256": "66caae51967c9778e1536424cfe9d5d85ad4787d96a09c4575ec5dec035d6e9d"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed45/run_summary.json",
+      "sha256": "9c1c41573e9c72d3f6f191a5388e1809eb904832fcc7cde2146cc4c0c70c6f02"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed45/subset_predictions_validation.parquet",
+      "sha256": "92c8d7911af30a150d3886dbf97ab79d7b9f8a136ee6a371aa065a4523f3504d"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed45/checkpoints/best.pt",
+      "sha256": "ca02a9b11678ae1acc8a7e91e3a58a3ab696482fb809e81cf8351243309fc013"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed45/run_summary.json",
+      "sha256": "e6561a012a1e1420944d1068a54ded79c31594151750c2dfab4d7daae1372f6f"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed45/subset_predictions_validation.parquet",
+      "sha256": "e08825c4198bc1595bed3908eedafe3460b67f451448814b86466205d59cf90c"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed46/checkpoints/best.pt",
+      "sha256": "27952048a091560f8aebf4ae383a6b821c7ad379c028f519eedf79c81045ffc4"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed46/run_summary.json",
+      "sha256": "7044143de5d6daaf73fc94b82a528f977f6b34a0ded635f175265170f4495a8c"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed46/subset_predictions_validation.parquet",
+      "sha256": "7134cccaf5e919e737060275cf5548a5eb047e3e7ffdae7a6e6a75c8e13c875b"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed46/checkpoints/best.pt",
+      "sha256": "9a2f2347c81cb71ebec7e3edbb70f0e4541825f725490675c5d041aa3102e2aa"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed46/run_summary.json",
+      "sha256": "d229b9da7f684157a05b10a75edf5deb2280ed5d1e6fcf46c50bf800060333c5"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed46/subset_predictions_validation.parquet",
+      "sha256": "344cb5615d80e9e8182577e7e06e8e8a85d994fcc12581acbecedd7a90063646"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed46/checkpoints/best.pt",
+      "sha256": "946f96e1921cbdd51fac70685ae868b5813c6ad89ce9b8d844013e5b9624558a"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed46/run_summary.json",
+      "sha256": "6d3cf8d2f91272c80730b50f3f4f42980df9d63e702f0970d179648fd0157327"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed46/subset_predictions_validation.parquet",
+      "sha256": "3a082876421ac3c4b883e819a80cd3998b6ee080eba5e3e16b1e5e19236ec66e"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed46/checkpoints/best.pt",
+      "sha256": "f23f4b644f47fc507e95de877c2887b31475b8428f1dd0a23f3f7f4b493b923c"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed46/run_summary.json",
+      "sha256": "070e33dc0755acefe9f3f4f5059cd19cd32d5ab75baff3b98ddaebeef0445033"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed46/subset_predictions_validation.parquet",
+      "sha256": "a60b07329da5dc98c90d2a6cb7453b8bff16b1bee767faf7d03e65b8d2c1f791"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed47/checkpoints/best.pt",
+      "sha256": "43bdcc3578d3358409e90d34fd81a44d3ab6445caecbb95ad6399a8949b3b3f0"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed47/run_summary.json",
+      "sha256": "2e505a057bda62b225290b159d1a870319b79e0dda200547886c36b8f475493e"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/cp3_meld_mask30_seed47/subset_predictions_validation.parquet",
+      "sha256": "3f29f42a99b5805059042e63fba41308e7a1ac0907a5c400292800487b7c82c1"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed47/checkpoints/best.pt",
+      "sha256": "fb2479df1107af786bc94f5c556970dea427c1f2e2335b4a7222deb5e2c35712"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed47/run_summary.json",
+      "sha256": "0dfc31c626a1aa6ab77e9ef547890c4c75bb822534ac9aea8f2a29f0358e96d2"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed47/subset_predictions_validation.parquet",
+      "sha256": "bcf840ba4729954654dd5790e678b543ff8f91d5cfc881da82bdae92c00f680e"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed47/checkpoints/best.pt",
+      "sha256": "4846af26bb8d459986bc05927dd0b1c4c56a9b39a94758a4fc1d84ceca8ab5ca"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed47/run_summary.json",
+      "sha256": "9e7e69ae2509849f5df8d4db11efdc0426a0fd660f93200c12bcb7e5c8561b69"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_at_noweights_seed47/subset_predictions_validation.parquet",
+      "sha256": "28a0863a99fa342624cd5dc54bbe1db43f3ccb62e0eff4ecf644206f6f9daf68"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed47/checkpoints/best.pt",
+      "sha256": "9a57256cb04965b745ba5903fff5e836f5319390f4f2aaf1e8f364b3eee678a7"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed47/run_summary.json",
+      "sha256": "0ce168a14dca3b3d04e0a6c413d3a9844685918a5a7ae3dc0f0d827f61d00609"
+    },
+    {
+      "file": "results/hsen/meld_emotion7/meld_t_noweights_seed47/subset_predictions_validation.parquet",
+      "sha256": "ed7db6fecc5142bc4f4480cd08bc39cff06b888b726906d62c73027ac3940f0c"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/cp3_iemocap_mask30_seed45/checkpoints/best.pt",
+      "sha256": "680e4fb6cff50b4862af86d6e6d27fa910820d4834db06e001e6e7ef75dc2959"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/cp3_iemocap_mask30_seed45/run_summary.json",
+      "sha256": "4e21c84f3de1c006246d14366bd4f05c8b4dea640ded1cc8fb06f2a41a41f424"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/cp3_iemocap_mask30_seed45/subset_predictions_validation.parquet",
+      "sha256": "03e9592e27cda41e4218b89d1f286a192b3ea70c337889c9edb3db54ab0b360a"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed45/checkpoints/best.pt",
+      "sha256": "55b6c0d35b2b4ae362777ae421f260daae995d0ed45370c9d5a11285b0dcfbbc"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed45/run_summary.json",
+      "sha256": "d029143ef1fe3442bbc13d7e29fbef96d8e896adbf1ae0de4adc0f2e3f7f4c1f"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed45/subset_predictions_validation.parquet",
+      "sha256": "e9bda05ee2108035a00c2ffe0e4c5c2cd7073de35bc5016b61093851c31987b8"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed45/checkpoints/best.pt",
+      "sha256": "126e2c1af9644a2c0c92cf18f8a69c31e45bd7a90841298edfc1f64244379623"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed45/run_summary.json",
+      "sha256": "8827acbbdc36c8a87ab47df29a523ddbd497b7a49850353bc2f918bdf1a1f44c"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed45/subset_predictions_validation.parquet",
+      "sha256": "0ee777596419b621203b01b2c7191b1bdbcda695eab29175f85b32e4e4b25239"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_text_stable_seed45/checkpoints/best.pt",
+      "sha256": "f9d5ec4935ca458a208e91442709192da8a94510d54d2a17a82ed5bcaf681f54"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_text_stable_seed45/run_summary.json",
+      "sha256": "59dfdc47a8980e8cd42c329b230326eece3a8127a54ca462a67382a26de75b9b"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_text_stable_seed45/subset_predictions_validation.parquet",
+      "sha256": "7d7cd1ab834d5d6ff56d404c1127e36ab161fb71e67d543e70bcc0a7d7a6e2a4"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/cp3_iemocap_mask30_seed46/checkpoints/best.pt",
+      "sha256": "b8d365dd978efa2b4beb0deba13d8355b9aed965382567e91ba304428b4228c0"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/cp3_iemocap_mask30_seed46/run_summary.json",
+      "sha256": "2eb07b0b1911db9d0556c761aa0e468f8bbb107a2ff54494c6a8e767a1656c2a"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/cp3_iemocap_mask30_seed46/subset_predictions_validation.parquet",
+      "sha256": "ade169d431adc5f5b58c42b7b21632b832a008447b9d0e58e16d5925e79f3a18"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed46/checkpoints/best.pt",
+      "sha256": "b447f1437c3346b556f1c65e46cd95dc193da9cabf4bd252973c136a3b313981"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed46/run_summary.json",
+      "sha256": "a493236139557681142e8e1d1460f558589c944a48462937cc8bdba3863609ec"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed46/subset_predictions_validation.parquet",
+      "sha256": "48309e44de7a29162f6cf7fbee5822110c6092bf54ab9409ea911acb190569d2"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed46/checkpoints/best.pt",
+      "sha256": "840df355d0ac5584eabdf732d95f9bd9a07962ee04b928932553f6797ef380af"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed46/run_summary.json",
+      "sha256": "8a5e3a4c57451d772495fe55e373d3f80747a1d521e15950b29744bd91bdcbf7"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed46/subset_predictions_validation.parquet",
+      "sha256": "0314c2bd7d0314b341b46ae66f4c09f9ceb7ff7e9a853aa095815bd3396795be"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_text_stable_seed46/checkpoints/best.pt",
+      "sha256": "74433c6ca3a7e18045b87d4d08cc34af13e768b3fa93e1b1b412e92d9adcc8dd"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_text_stable_seed46/run_summary.json",
+      "sha256": "e37c8c7e5eb5a99c9bd3d0d0e209803638d8f3e53fe44470432981dde20f46ed"
+    },
+    {
+      "file": "results/hsen/iemocap_erc6/iemocap_text_stable_seed46/subset_predictions_validation.parquet",
+      "sha256": "d8e5434a7b8d00e5541df1fa5157d026d53a7176b658ee899d06b320f971807e"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/cp3_mosei_mask30_seed45/checkpoints/best.pt",
+      "sha256": "911ca9bb5dad90956d69726a0f6814101af0787fe0eeda0c59fc334d20671b96"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/cp3_mosei_mask30_seed45/run_summary.json",
+      "sha256": "e88bfba7afc993c9fcc29277a7d81aa07bf7f3c8ea1c0215c7f78345846ea38b"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/cp3_mosei_mask30_seed45/subset_predictions_validation.parquet",
+      "sha256": "9152c0203e45c08e1d1bdbbb90584e0f0112326a84bca72c941bb0ef7430d631"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed45/checkpoints/best.pt",
+      "sha256": "1d44954b28b534d3eb27d09c4d53e10c3cc1794b46d48e9eb8b9cc6fe57f5066"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed45/run_summary.json",
+      "sha256": "e20cf9916d0e2d0ce44b3f4321fc7f4e3c096597d83e40993d7c55126ce24d3e"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed45/subset_predictions_validation.parquet",
+      "sha256": "e6274aeab28736e4e847f1773832b973fda616b80decc2f855afd6eee0ad6e9a"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed45/checkpoints/best.pt",
+      "sha256": "9d292a5b8ea90f63d42275c1ecb516e826e276d54f108a51f35a508cf08f25ac"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed45/run_summary.json",
+      "sha256": "8bb0a82905577f8c165ba4c8893987dc701edc8072a2054c62ca8d935bc6d680"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed45/subset_predictions_validation.parquet",
+      "sha256": "5560d65b0bf38576f1b864642076681284e8cbe4cea389777566044c11c8e01d"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_text_seed45/checkpoints/best.pt",
+      "sha256": "9074d681a73a24e08659579c3513c57c8bc2ee9f8e2e40720054426524edbc52"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_text_seed45/run_summary.json",
+      "sha256": "f1705acf4a5eb487db39f101f2808a40e698977b7853cd15a36d528b003ea7cd"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_text_seed45/subset_predictions_validation.parquet",
+      "sha256": "5829ce4c970a3eda4ff20e726507bef4c57fe28e4c059127c99284c7445d8dae"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/cp3_mosei_mask30_seed46/checkpoints/best.pt",
+      "sha256": "7591b8dd6a173842b5b4de70958ecfac3b704690fc2c0d6633d3adff9d46121f"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/cp3_mosei_mask30_seed46/run_summary.json",
+      "sha256": "726051e4d8880fecc4c4ed5923c8a8145221afcb7ea8403cd37a54c160d0410f"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/cp3_mosei_mask30_seed46/subset_predictions_validation.parquet",
+      "sha256": "8fd0558147fe8c05301207428f879aaad6618ddf170cff34e07394eba58b374a"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed46/checkpoints/best.pt",
+      "sha256": "09997c63c5011ca5ce1c62a97b4c135f1e369f2fa041c12a9a03365f6dedfc05"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed46/run_summary.json",
+      "sha256": "7c8fbcf453ecbfaec82dfb8276199df83908ce4f2b3187b9bbfecde6a7b883ed"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed46/subset_predictions_validation.parquet",
+      "sha256": "248a848c910afdc364aac2c7f1ca94da9d1d84acc10201c615c13b840886b7d0"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed46/checkpoints/best.pt",
+      "sha256": "e0153ccdc9b77d18608dddfb268af74917a493763b7085d5f8699ef61bf5bb08"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed46/run_summary.json",
+      "sha256": "a2c69709be66c8a92c13bc15abea13301b1321bd2947e0192fd45237e44ea42b"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed46/subset_predictions_validation.parquet",
+      "sha256": "1a1eb4e4c5a543a88500b343291da3ff0d7cb4ccf38fbf89a11dc04920c9c9d8"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_text_seed46/checkpoints/best.pt",
+      "sha256": "83006c299b11195c3123f8559af69d536ac92ba747d91457e3d67fca81776587"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_text_seed46/run_summary.json",
+      "sha256": "ebce7c2ab6061d48f00804d7b548ac571c235df5f782e25430b2e52a1dccde52"
+    },
+    {
+      "file": "results/hsen/mosei_sentiment/mosei_rbp_text_seed46/subset_predictions_validation.parquet",
+      "sha256": "78a4d6fe610503ee28f10967e132c29240d939f499197842a8c92fadf8f96594"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed45__audio__to__audio+video__cascade.pkl",
+      "sha256": "2be388f54ff9d7f61a426ddab6c2087343c638040ed96f674376d475afd4a371"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed45__audio__to__audio+video__gate.pkl",
+      "sha256": "16f4b5bedd57807d79d8bdd6a6a74a9bea09490590e279b95d4b2d7a6340aa53"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed45__audio__to__audio+video__joint.pkl",
+      "sha256": "3a85fb7349540078a6e0185a0e13723cfe96807cb0d4852346eae39099e96ab3"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed45__cvae.pkl",
+      "sha256": "be878eb36b8b1f2c8ce53b9bad82e4b2fa99b7c8598d5447ca384852ff04f171"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed45__video__to__audio+video__cascade.pkl",
+      "sha256": "9914d30dd75114b2a8f576a2b87f6ee4eecdaf99a0a9f9798698c5bba634c3c1"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed45__video__to__audio+video__gate.pkl",
+      "sha256": "767e5015405966f1452a62db0fe23b1b9173ff03ef7e0e4b6cefdc8f813670d7"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed45__video__to__audio+video__joint.pkl",
+      "sha256": "a548484b9ac9d41ba5b016b82646614d48f3f999fbcdf4a3b8af0a0fa833396d"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed46__audio__to__audio+video__cascade.pkl",
+      "sha256": "dc110927e3ab04d0dc34c11c3e8f8ad8de1814cc3d3193833e0befe5d22388a1"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed46__audio__to__audio+video__gate.pkl",
+      "sha256": "1103f8fd57504689c4f8fb82491f09d873135adfdc82813038f8f78fb380dd4d"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed46__audio__to__audio+video__joint.pkl",
+      "sha256": "60e53c1e5e408d4b8cf99338279a281d0eb679368e2ad0cdd64d15014433998e"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed46__cvae.pkl",
+      "sha256": "b0f37d3593b863389a5c392a255b8ff75c89c2bc14b0c9c8ceaf38aacf611d09"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed46__video__to__audio+video__cascade.pkl",
+      "sha256": "20c3410e9154476e14cdcae5c94b7f9cc203b3a379c7a47cd22aab5702949a58"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed46__video__to__audio+video__gate.pkl",
+      "sha256": "9997010ed7fc4704b81c4ab428033adc24be4ef3ab749473af374addf66da5a2"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed46__video__to__audio+video__joint.pkl",
+      "sha256": "091a1ffa8d0241135a133c0e49a850957cea0e7e1a0ee5ae652be7b36e93da38"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed47__audio__to__audio+video__cascade.pkl",
+      "sha256": "b818ba379780966cb946d31179bd309a2b2603256cada6d9f9607a32402d9cbb"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed47__audio__to__audio+video__gate.pkl",
+      "sha256": "2a6e2d137f4514c46f639227ef2b4473969c66bba145727d3964e242c6ddbe3c"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed47__audio__to__audio+video__joint.pkl",
+      "sha256": "508df0c73aa22c8672ffea39da8068ab5c41c88f4687993a61e898dad9295a52"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed47__cvae.pkl",
+      "sha256": "d3aade401db50a615db977862709b2e59331c4bdbaa1caf2b8b05d08410977b4"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed47__video__to__audio+video__cascade.pkl",
+      "sha256": "16f83dd59343ab9161d6462c7116ad1e5608597131e6290dcb23adfb715e2483"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed47__video__to__audio+video__gate.pkl",
+      "sha256": "0931cd085fd315a9b5ba450234bdb10d05afb065baa3f96800f919a64a1875a3"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/cremad__seed47__video__to__audio+video__joint.pkl",
+      "sha256": "0d7a9d00ee81cfbeef4cf5d7e891a224a5c38b7efd029040d1cca2fd6f34ce99"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/iemocap__seed45__audio__to__audio+text__joint.pkl",
+      "sha256": "418a9094d7ed49cfc3212ce0bed587eee6e2bb01bd5d66a9b92debe494dc6f82"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/iemocap__seed45__text__to__audio+text__joint.pkl",
+      "sha256": "57e6dcb00a2652fa6c34f89911fe4ad6c52e99a9787a5f6206be6ca55f69e79a"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/iemocap__seed46__audio__to__audio+text__joint.pkl",
+      "sha256": "bafe261e89a9856ce0d0dd06cc72b58ea8935f2a1d7aeba7dcd2c4917d9bfb3c"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/iemocap__seed46__text__to__audio+text__joint.pkl",
+      "sha256": "d83ce9d5c5ceb1a1d7fd92f060558b581196616b061669f3c7b87c18fed6d833"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__audio+text__to__audio+video+text__cascade.pkl",
+      "sha256": "b96e7b858d06ee8ba3b3cce3861ac0940a6bbf7294151a4636568e4b9038fa74"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__audio+text__to__audio+video+text__gate.pkl",
+      "sha256": "640168ce710ff393cd8848d7834b9679b47eb88937ac702242ac625fe55ed58e"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__audio+text__to__audio+video+text__joint.pkl",
+      "sha256": "5e8e9bf2f2a74a4c6891af56569e4854df0f4afe2ac88afa47e97ff118e6cf2e"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__audio+text__cascade.pkl",
+      "sha256": "4b22c683f578e216d592c4c450a82ded2ea871ea114c8f5a24b5194ff11eac16"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__audio+text__gate.pkl",
+      "sha256": "0efd58972c8f20f44a27eb399c513d3a69d02044af2e6f294e94d3decfa2acd6"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__audio+text__joint.pkl",
+      "sha256": "deefaa9420f06c85f7e43d90502562c5a20f5761629d3145fd05d443a27896bf"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__audio+video+text__cascade.pkl",
+      "sha256": "c27f27507555f0bc934b1881b70f761a9ec9be2b0f35bfadd3f392095141e5d1"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__audio+video+text__gate.pkl",
+      "sha256": "3ccd4f983e8d470f5969fca880174b05298d2f8b6ea482e8a13e861b100a36e9"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__audio+video+text__joint.pkl",
+      "sha256": "62dbd12607488a7098623b958feb7a7f3a28eafbc09a554064f961990adf8f33"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__video+text__cascade.pkl",
+      "sha256": "4cc0ff55cd2dfd10086d54c87d7db56df184f53bd4e77cbc5fb58a41a2b47adb"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__video+text__gate.pkl",
+      "sha256": "77b7cb3464d328cf7608bd45fd4276d53457a7f937564cf7fba02a3010bba679"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed45__text__to__video+text__joint.pkl",
+      "sha256": "0f8623517837b26cec368e41dc9f8ae08753a6c9eedf0a6228093034f5c9e11e"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__audio+text__to__audio+video+text__cascade.pkl",
+      "sha256": "6b3f513a49b3f414455a87d109cafff357db5999076aacb9bbf61d5880210cfd"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__audio+text__to__audio+video+text__gate.pkl",
+      "sha256": "e65071c2b761f0de272704580ccc67f5626c3b1c8806668c627da35498e82f61"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__audio+text__to__audio+video+text__joint.pkl",
+      "sha256": "fb784dfe6ecec8a1317aad0a044c5a882f9ce544cc8615b38ecf136379757f38"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__audio+text__cascade.pkl",
+      "sha256": "2052f8c23fd948b3aacf15421b1176fb9f85883f33a518094087cc497f2c0bf1"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__audio+text__gate.pkl",
+      "sha256": "25cd58792c1e82aef8cb35267b6859545ed7737b6fed7f8f4915904a8ac26149"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__audio+text__joint.pkl",
+      "sha256": "ebe405086f726f13d236e1916b29434d5db88e1300a40bb2dd71e5567d11c0fa"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__audio+video+text__cascade.pkl",
+      "sha256": "e855a19c07f528dae7dfe42907e6d16d1d635d2b5fe670892d32e7358715ac11"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__audio+video+text__gate.pkl",
+      "sha256": "0ff088b2d845c2317f61036a740454d2060ca23657c2e700d6d12f0a786ebf16"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__audio+video+text__joint.pkl",
+      "sha256": "04b8b47f0379eb9fc9aedb27cf8933b46d05d95d55d29c12e34b72cc9ea1a3a7"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__video+text__cascade.pkl",
+      "sha256": "3e7f656d79ddedbcc592512c938cee1effecd8a3b7c195f1c6e3f2ef1b69687d"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__video+text__gate.pkl",
+      "sha256": "9ecd940961a4f88b4669aaf43c49f5a2e106af4479410715811210cb40b81b36"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed46__text__to__video+text__joint.pkl",
+      "sha256": "5b4aa774d9f196328c9f85391fc564e5ceb5870afff00000dbe1866eff217b37"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__audio+text__to__audio+video+text__cascade.pkl",
+      "sha256": "6abbab7ffa2c97d476fe6a009f53f5836f8e0476ffe040b56f801c9eda42c6e5"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__audio+text__to__audio+video+text__gate.pkl",
+      "sha256": "a57446db7d9c693974f51eee582609f329482d610ea741067acbb9a7ee15eb7e"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__audio+text__to__audio+video+text__joint.pkl",
+      "sha256": "794c51bcab8996a8fbb803058f30fc5f834d0eae32c49e53d916d8f37d23f40f"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__audio+text__cascade.pkl",
+      "sha256": "f03446a5a3966214ef3d3d4e77d0520cadb06eac08d9f030e2a34e2d62521d12"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__audio+text__gate.pkl",
+      "sha256": "3a8d37860ec16739e296b3b69a2df7c20d74eb00cb936e3b05316fb59fa938c7"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__audio+text__joint.pkl",
+      "sha256": "ece808a9e04d384981c44e63dc8ff25e4f84c47973c271ae7735b35734453e76"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__audio+video+text__cascade.pkl",
+      "sha256": "e74eeee1950ebd6e342a83ad6e5c2d2506a906edc007e87c8627e4d1b7edc9a7"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__audio+video+text__gate.pkl",
+      "sha256": "3c9e49c3a797be1bc719fadcd55c0552b9d260d35e6533e16bd691f66cae7edd"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__audio+video+text__joint.pkl",
+      "sha256": "2c9caf17c05a1cadaff94f70f2de2ddf47f84f17d4c896916555f105d0b4b353"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__video+text__cascade.pkl",
+      "sha256": "1a1e5906fc862dd29d9c3285a16cec7fc01cacf813977e6b69f702aa0bca808e"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__video+text__gate.pkl",
+      "sha256": "84bcffca4c397c485778bea57cc3e7a2c69229c6f9fdc89a1de898a290660a17"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/meld__seed47__text__to__video+text__joint.pkl",
+      "sha256": "5356d071ba68f47b54c480664b47476a4584cab3edb40e2ccfe211da5754e3b6"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/mosei__seed45__audio+text__to__audio+video+text__joint.pkl",
+      "sha256": "445ebc2822a64ec6c12e1bd9f5e4f1b6fb220f23a0e76567f1967ea3e014905a"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/mosei__seed45__text__to__audio+text__joint.pkl",
+      "sha256": "625b8f1c5c4f761be028e31c9c40e52b2d667cf4c1077c7492f562614ac949f7"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/mosei__seed45__text__to__video+text__joint.pkl",
+      "sha256": "75e46766c72016488108e31a52c36fe05479cac99f86934c43fe6e049d2dcb64"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/mosei__seed46__audio+text__to__audio+video+text__joint.pkl",
+      "sha256": "b5295ac4db8a4eb5cc7b64af33ec81988431331e0e0f575fa93757975fc24663"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/mosei__seed46__text__to__audio+text__joint.pkl",
+      "sha256": "0f5764faf57193d52a63e3b21aaea29a13d0af15a34f01249a67f1b8653fe95c"
+    },
+    {
+      "file": "results/hsen/cp_freeze2/routers/mosei__seed46__text__to__video+text__joint.pkl",
+      "sha256": "09f83b7034098843a414ef256c2f03beda90fd41430517794efb4e2e4e2afc24"
+    },
+    {
+      "file": "scripts/cp2_gate_table.py",
+      "sha256": "cb2becd78d80cec388f137681efac94c996ade8d274df1612ae9a426269a0d44"
+    },
+    {
+      "file": "scripts/cp3_benchmark.py",
+      "sha256": "58355b7f6863d75591716dafec1b716b8d9daceb1007279262a93e3c919c6292"
+    },
+    {
+      "file": "scripts/cp_test_read.py",
+      "sha256": "d476dad3c3e825be741e93c9b0c33141e6d8abb880e4a8d26e0cfdc9d0c3bccb"
+    },
+    {
+      "file": "scripts/post_asr_latency.py",
+      "sha256": "67603ec50a2ba61c56bb0784a75a1e9a694b0251093db9fbbf6320edc0699fc3"
+    },
+    {
+      "file": "scripts/post_cache_cama.py",
+      "sha256": "3c9c94d00f8545fcfd9820776240080ceddf012196eb52f56bfa3875ecee5bbf"
+    },
+    {
+      "file": "scripts/post_cama_exploratory_test.py",
+      "sha256": "83fd3db08b0f933369aa39d2dd447d17412a20403a3ceeb6bcaf5873d4b6017f"
+    },
+    {
+      "file": "scripts/post_cama_validation.py",
+      "sha256": "a624d73da567505d71ade3e3a7cc9170b532d8b814634a78459386411ab3f261"
+    },
+    {
+      "file": "scripts/post_cascade_knn.py",
+      "sha256": "8d868a5db7a4dae97ff766042e5cf2b780e76a14c96a5fa816ce6c51aadb78c8"
+    },
+    {
+      "file": "scripts/post_cascade_pooled_ci.py",
+      "sha256": "342b3580a740f7119972f01bd4fe779515e7dbc72bbac520fa3a7c6c2b2939f0"
+    },
+    {
+      "file": "scripts/post_cremad_human_perception.py",
+      "sha256": "a624a0c056bf6d953ed5342a926238a5594baab69f71641fd67ec0a410900300"
+    },
+    {
+      "file": "scripts/post_curves_multichoice.py",
+      "sha256": "8a3d2fce6263a5175330b43bff9495069042ac2ec26249c29dee2271c7cb9564"
+    },
+    {
+      "file": "scripts/post_fusion_exploratory_test.py",
+      "sha256": "6699ff4312aebdbcaa5786618965ac6750133495e6f58e4f594c00765d4b1d5b"
+    },
+    {
+      "file": "scripts/post_fusion_validation.py",
+      "sha256": "be1ec326f289a3e7365e404560cb987a64db1b2d8e259acc73ef174fc057002e"
+    },
+    {
+      "file": "scripts/post_imputation_latency.py",
+      "sha256": "5cc132d309df5535b4bc0651e26523d56dfccaf5f9832036e385625ff762c446"
+    },
+    {
+      "file": "scripts/post_latency.py",
+      "sha256": "dea7b8edc94dc168903a772858b908cf3cca3e27e30652d779f71bc6a6d7cb9a"
+    },
+    {
+      "file": "scripts/post_pooled_bootstrap.py",
+      "sha256": "6144951da7b729d172db2f894ff24c049fc3a194e5c671aa3e6918139d40ad44"
+    },
+    {
+      "file": "scripts/post_review_reanalysis.py",
+      "sha256": "bf16b0faa4305b56c1c02e75d5ed6ece21f89d68d79fb2d2dd2c4a55ac2ace01"
+    },
+    {
+      "file": "scripts/post_threshold_class.py",
+      "sha256": "161daddcaf63c79599f4030464a9588c0c4b4219633a57070b8353ca5c38c932"
+    },
+    {
+      "file": "scripts/smoke_test_hsen_cuda.py",
+      "sha256": "44eb3e2579ef58d2e85d026160d60cfe5557b68c85d56e852c022b37b9d92dda"
+    },
+    {
+      "file": "scripts/train_hsen_cpu25.py",
+      "sha256": "5d1f51ac30140dd2524333ca83a82553b361e6bfde438aebaba2c8bf25c96bf8"
+    },
+    {
+      "file": "scripts/train_hsen_cuda.py",
+      "sha256": "be472fb53c5a21cde5d892f4e93e63e687ffce466c4cc78bc7a94b9dceb96329"
+    },
+    {
+      "file": "scripts/verify_runs.py",
+      "sha256": "6fa5fbe502f22f7be3938c6282b72753a5394da44131137199f78878c7454b5a"
+    },
+    {
+      "file": "src/ahsef/__init__.py",
+      "sha256": "902fc47e5d3a71200e557fc17569455f26e83aaea1ac26cacc563a29de20f7e8"
+    },
+    {
+      "file": "src/ahsef/analysis/__init__.py",
+      "sha256": "6c378c6fd6ed8b3736988b5c20f4e0133c8684fe26b35b8142a156892ddcbe70"
+    },
+    {
+      "file": "src/ahsef/analysis/audio_expert_report.py",
+      "sha256": "a662a3e44ee9a9bc6d9ba65ea4c82ecc42cc42a885e7e56d57f8955aa95b4b65"
+    },
+    {
+      "file": "src/ahsef/analysis/classwise.py",
+      "sha256": "9127c558663b96c6f86d9ac1ed5925038898bd33655841943f1dd8f7a7fdd701"
+    },
+    {
+      "file": "src/ahsef/analysis/expert_comparison.py",
+      "sha256": "94c01401f2f168bd28e90cedb40dc61caa2472bbb0be825f3e83b39049d160dc"
+    },
+    {
+      "file": "src/ahsef/calibration.py",
+      "sha256": "5e7ee2670da70872282dfafbbcce6a0fc60a43bd65d61b80a51d51f1271a98f0"
+    },
+    {
+      "file": "src/ahsef/cli/__init__.py",
+      "sha256": "d96dce51528678e38a6dcdc61bd9f49f504e94419abc181fcc3ff9437b0f1c0a"
+    },
+    {
+      "file": "src/ahsef/cli/export_predictions.py",
+      "sha256": "6d34ff91ccf1d4da2b4ca622011932f48582d8a6955d20c07a3014d559335b92"
+    },
+    {
+      "file": "src/ahsef/cli/export_strong_audio_test.py",
+      "sha256": "cb208c59a32b25c48d69edda4024f96efb185824314f7c03d4f5b4fde5b688a9"
+    },
+    {
+      "file": "src/ahsef/cli/report_stage2.py",
+      "sha256": "c7a86e74692fbe4b464056b217a60867036956c78e1f348ce9df0010a7e4e262"
+    },
+    {
+      "file": "src/ahsef/cli/run_alignment.py",
+      "sha256": "94d73085bc726a4c2d16753d8ca0d3861b3eb552013e1938a8bfcf844babbf4f"
+    },
+    {
+      "file": "src/ahsef/cli/run_audio_expert_comparison.py",
+      "sha256": "152bfba938349bac902703fd743a3b3d6d77a75d8e528d7af764d0d69587f1e7"
+    },
+    {
+      "file": "src/ahsef/cli/run_calibration.py",
+      "sha256": "cca669a5aabf551cd858c645e0bba6392947457d4e6ca010fc6f750798ad19b4"
+    },
+    {
+      "file": "src/ahsef/cli/run_classwise_analysis.py",
+      "sha256": "a7e761fbe57c9d03b28529b791024dce42861f0e382072230cf9436c587ab6b2"
+    },
+    {
+      "file": "src/ahsef/cli/run_gain_diagnostics.py",
+      "sha256": "2ac690f54f952bd2f0e5f84ed692c0d6306a7cfc4bffefb7a1f0dd632e90cd26"
+    },
+    {
+      "file": "src/ahsef/cli/run_llm_router.py",
+      "sha256": "36ddf5d0032f5f0883af822af8be33b4badad23f14593e356bd954bd5d045613"
+    },
+    {
+      "file": "src/ahsef/cli/run_llm_text.py",
+      "sha256": "bb2047eecd6d5d1b47de71b9c8dc9c3e32aa4e6ed3bc0675e2b0e7f062d6c506"
+    },
+    {
+      "file": "src/ahsef/cli/run_milestone_phase_de.py",
+      "sha256": "f5c194adefe517ad825d3597912c19cfbcbaa5e8e9d8600f6c7f59ac30f3f2ab"
+    },
+    {
+      "file": "src/ahsef/cli/run_milestone_phase_f.py",
+      "sha256": "6ad1e40ba6b6526d2dc44447428767006541b285408937b511658af5e4207d19"
+    },
+    {
+      "file": "src/ahsef/cli/run_pairwise_fusion.py",
+      "sha256": "d01eafadbc145e1fc9b5884c0cc58a65e1a7fc218524a85c3106126d8edcd471"
+    },
+    {
+      "file": "src/ahsef/cli/run_stage2_pilot.py",
+      "sha256": "cb6840fb938401e88b272cb613a6b782653eed6ac25f69cafbf7fba9247b3b7d"
+    },
+    {
+      "file": "src/ahsef/cli/run_stage3_text_audio.py",
+      "sha256": "e3a82aaec1b47cf00ced4783102c043ab38a3c2049ad55d3fa04f0522fe1eade"
+    },
+    {
+      "file": "src/ahsef/cli/stage3_stages.py",
+      "sha256": "87445d08c19f62fc9e6fe5b2fcd96a1c8ec87278a325e5d3950e12a1dfd37bbc"
+    },
+    {
+      "file": "src/ahsef/costs.py",
+      "sha256": "1672398acd9f7b9784bf628c9f0708e42b45f85420b2df892cb4d130e7377cd6"
+    },
+    {
+      "file": "src/ahsef/evaluation.py",
+      "sha256": "49588ed4e31f390367ad336819b7c945396f5e9ca9a4f308337385ea3f325c42"
+    },
+    {
+      "file": "src/ahsef/fusion.py",
+      "sha256": "13699f2c6043726e87025d964a13a35759ce9483453376735b24b4c9f0e66ba5"
+    },
+    {
+      "file": "src/ahsef/gain_diagnostics.py",
+      "sha256": "ebfa18f346e658ff220700d197463f6413bee219f8bedb0a72fadbb588bc0f09"
+    },
+    {
+      "file": "src/ahsef/gate.py",
+      "sha256": "daf118e54417ebe5970400c55f1761386bbe10a57d1a828d0693c75484482613"
+    },
+    {
+      "file": "src/ahsef/hsig.py",
+      "sha256": "b2691b3c5faf7064ec5f5ab56fcddcddb83d84cb765494e2f5bb0298375ee82c"
+    },
+    {
+      "file": "src/ahsef/identity.py",
+      "sha256": "6c46f3f8243a0d359aa3dda5da43090b76eed160da619f31a4e314de2b5cc1a5"
+    },
+    {
+      "file": "src/ahsef/inference.py",
+      "sha256": "b8bd240f415d21cabd541ec1b59e6139a9e814b0c013f26c0f0507938d42b0b8"
+    },
+    {
+      "file": "src/ahsef/information_gain.py",
+      "sha256": "6f791a4e72ccfd1a514c1c76d11a1225fd4a088c27f907dfc743f7ee1fda8d2f"
+    },
+    {
+      "file": "src/ahsef/layout.py",
+      "sha256": "b535f6101bba24e6923d04131a2c7cfdc7046186ff10cd47f48ed09b2f1e1fb3"
+    },
+    {
+      "file": "src/ahsef/llm/__init__.py",
+      "sha256": "bc2b6b601191190a843a4224152db6221bac7e4701f3de96043e2001d115f0ae"
+    },
+    {
+      "file": "src/ahsef/llm/anthropic_provider.py",
+      "sha256": "47590f6ca35452717d886d16f34dc1eea970dce8ac12ba1b02e998f5af79494e"
+    },
+    {
+      "file": "src/ahsef/llm/calibration.py",
+      "sha256": "0653851a0c4e475519502e07c4c14e3f3a7ddf95f430baf6510a6f6cdad27adb"
+    },
+    {
+      "file": "src/ahsef/llm/inference.py",
+      "sha256": "6c2f2cd96b0a6f40acac994ad2c0adf54604b1eea4ba2e635b30f416aa069138"
+    },
+    {
+      "file": "src/ahsef/llm/mapping.py",
+      "sha256": "0a4d5d4e02d0898c54c66b30e080db9f60ffbfbe6587db1e2c7d08dec17708a3"
+    },
+    {
+      "file": "src/ahsef/llm/ollama_provider.py",
+      "sha256": "5241007dfec6fc96fd6db696f6bb9ea567fbb159dd82f7c87664c58c112f8d83"
+    },
+    {
+      "file": "src/ahsef/llm/prompts.py",
+      "sha256": "39103b41c5a615aff102a2b9744266a44393043232ddf324bc0ce2b2b85578bc"
+    },
+    {
+      "file": "src/ahsef/llm/provider.py",
+      "sha256": "f38377dc3578956743fd6969881379ecc1c3045ea17f65e654f24f186844474b"
+    },
+    {
+      "file": "src/ahsef/llm/samples.py",
+      "sha256": "203eff36e0b8ce7582b90394addfbdbfc63c7d2d54f3951244f4f21e056a8cb9"
+    },
+    {
+      "file": "src/ahsef/llm/schema.py",
+      "sha256": "e06b45a45bdbe0ca824435d78e4dede3263dbe92a4dc2de35d41d30e6ce3942e"
+    },
+    {
+      "file": "src/ahsef/llm/uncertainty.py",
+      "sha256": "093a75c60207f67e3ff590db89994eca82dabc67eff44abf61a9c35061925783"
+    },
+    {
+      "file": "src/ahsef/llm_router.py",
+      "sha256": "bedc47b4fbb469f1df55c63d5650b0901e410daaea4c72cf61c43e0d436ba534"
+    },
+    {
+      "file": "src/ahsef/milestone/__init__.py",
+      "sha256": "c383894a84c400af4eb44f4c96542f72487dce126f628b9e0443617cfd3299d6"
+    },
+    {
+      "file": "src/ahsef/milestone/budget.py",
+      "sha256": "acb573f342b73b39ff0837eac039f121ae80d4f4a7ad8f713763a04a05fd32c1"
+    },
+    {
+      "file": "src/ahsef/milestone/costs.py",
+      "sha256": "cb04c58b0debd0d0edd53a2db12bef155ae0aa402763641b06141a3bb978dfde"
+    },
+    {
+      "file": "src/ahsef/milestone/estimator.py",
+      "sha256": "38cfd3b54a4bbd15438bd2116237601718b44df337fdae0a1b45142dfc9f9c94"
+    },
+    {
+      "file": "src/ahsef/milestone/phase_f.py",
+      "sha256": "df00127e4be3dfc9263c887685c05e221afdf58006147fe4f477da77295c4980"
+    },
+    {
+      "file": "src/ahsef/milestone/quality.py",
+      "sha256": "21b7f9509764a8c7928325bbfb90b8383c5472d0e6a8a268587ede8d654f1593"
+    },
+    {
+      "file": "src/ahsef/milestone/reproducibility.py",
+      "sha256": "c53ef0e17b4750dcac7ce6bc3e3f7f034d354e6d9a5cd355aadd5cd49593b42a"
+    },
+    {
+      "file": "src/ahsef/milestone/selection.py",
+      "sha256": "469234fc4764d6a010f69b10bf0c80eb478d7e4b7405e693c3d2ca7e4c94b32d"
+    },
+    {
+      "file": "src/ahsef/milestone/targets.py",
+      "sha256": "78f66f6f2751266bfc7eb72bb4aff4513de8c8ffd65788b10ed3f264d0e9a9b1"
+    },
+    {
+      "file": "src/ahsef/provenance.py",
+      "sha256": "d181523ada9777ea6fd954f742298ec69cdecc65cc9f52faf1795928382ebad5"
+    },
+    {
+      "file": "src/ahsef/registry.py",
+      "sha256": "f46eabddf148d1b8c35165e78474b5815a2e6d4ee4822128021b5ee0db4078e8"
+    },
+    {
+      "file": "src/ahsef/routing_log.py",
+      "sha256": "ae74e7b913e8d5bee0300ad325a8a0414cbbb3bdc2f82b393720fe689000f363"
+    },
+    {
+      "file": "src/ahsef/stage3/__init__.py",
+      "sha256": "2651c3fbc158734397b83ae322aaa868a57b749210f52d03e1bf8ee9c97260fc"
+    },
+    {
+      "file": "src/ahsef/stage3/costs.py",
+      "sha256": "48f27b94f932120d61f14bb8fbb62b30524f1b7a12a485c5e4383d4970e951aa"
+    },
+    {
+      "file": "src/ahsef/stage3/experiment.py",
+      "sha256": "3a474fbc7a5a785c42f080a350eae519a1dfdb4f5a6e69ebf9fc52a306424414"
+    },
+    {
+      "file": "src/ahsef/stage3/features.py",
+      "sha256": "66b6e84895b0c6e941c14779bb39a1dd3b164dfb9bafede7bff998f2182cc9c8"
+    },
+    {
+      "file": "src/ahsef/stage3/hsig_model.py",
+      "sha256": "569f37b8feb038b9092ad30abe567444a0379a9441d1a7576dce113c77326c14"
+    },
+    {
+      "file": "src/ahsef/stage3/hsig_quality.py",
+      "sha256": "2b7874abf1a72fdcee394776828dd84fe9c16070b737f5aa37c2a46e4d6ffd4a"
+    },
+    {
+      "file": "src/ahsef/stage3/layout.py",
+      "sha256": "794a9553eb4d8eb95b75e36a229a9b8629c7ee8a8b7e68610f64b6e84764eaa2"
+    },
+    {
+      "file": "src/ahsef/stage3/llm_pass.py",
+      "sha256": "926b7ec619baaa545bbb7089f5eee788553661e38ef632e1b8cb893aed43ce3f"
+    },
+    {
+      "file": "src/ahsef/stage3/objective.py",
+      "sha256": "1fb2e90ae3322580012592e0979dd0ee6f14bd053bf4f605f5f2794533b2f777"
+    },
+    {
+      "file": "src/ahsef/stage3/oracle.py",
+      "sha256": "14def2f888d8e5808ccdfc2ad2302053be3ec8030822c5a318e38643e7a78769"
+    },
+    {
+      "file": "src/ahsef/stage3/pool.py",
+      "sha256": "00ca472596e400a8eb20661812cdf738247fbfff4b66536fd55e48d90cdcfa4c"
+    },
+    {
+      "file": "src/ahsef/stage3/render.py",
+      "sha256": "dc0548481509b8bfd9bb97a5b3b55b81ec60b4c603344dbb57c18176338fa904"
+    },
+    {
+      "file": "src/ahsef/stage3/router.py",
+      "sha256": "4064e4207e1640615f9e244efb3e67f7197f4a63373254737dea21d6b5dd9caa"
+    },
+    {
+      "file": "src/ahsef/tests/__init__.py",
+      "sha256": "6816887703b4c139a3ba6ea77faa985a98aaf7022b4154dceba65dea0fa161df"
+    },
+    {
+      "file": "src/ahsef/tests/conftest.py",
+      "sha256": "4afed755aa05291432d3197421c77f0e0c70bd6477e7bd6b82a23b1cde6604b7"
+    },
+    {
+      "file": "src/ahsef/tests/stage3_fixtures.py",
+      "sha256": "9f9fe95cf59bbccaec6c2e926656964428ce341418601985c9e3485c7928e0aa"
+    },
+    {
+      "file": "src/ahsef/tests/test_calibration.py",
+      "sha256": "58e54558a784d0c4233354a8c257013d2db8ba83226914c52778af5ffaff1d56"
+    },
+    {
+      "file": "src/ahsef/tests/test_class_order_resolution.py",
+      "sha256": "fd9b2111d34d91a80dc9cb63f53f793264fa8d7bddc78abe211f7d23f34f6cc2"
+    },
+    {
+      "file": "src/ahsef/tests/test_classwise_analysis.py",
+      "sha256": "b66a10c56d5d1bbf7a09500387e1fad774b841fc900b9e63d03df27287d40312"
+    },
+    {
+      "file": "src/ahsef/tests/test_evaluation.py",
+      "sha256": "69f5daca03b3b2d55ba0d1fa77a0b9111ccf1a8ddb011fcc556e8a3cc79aa5ee"
+    },
+    {
+      "file": "src/ahsef/tests/test_expert_comparison.py",
+      "sha256": "83609617a248cd6cd8c080e17076ed74c99adcc61e2f9d2b78307334219720b5"
+    },
+    {
+      "file": "src/ahsef/tests/test_fusion.py",
+      "sha256": "58e0f1dd27abce52b5229ad76b2fa387ac841172fd8288e89adfab738274862e"
+    },
+    {
+      "file": "src/ahsef/tests/test_gain_diagnostics.py",
+      "sha256": "f48f3c0d45fee42ec82105af4595207e63959fb46a97082de40d7a22361c8e9c"
+    },
+    {
+      "file": "src/ahsef/tests/test_gate.py",
+      "sha256": "1520fa467748f37e04066a7faee80aea3b4ac97e290114e2cfe9275c9be592de"
+    },
+    {
+      "file": "src/ahsef/tests/test_identity.py",
+      "sha256": "142613ac8661f39e6324a5218bc9aabc6064ec36c479254d8269138947269896"
+    },
+    {
+      "file": "src/ahsef/tests/test_inference_integration.py",
+      "sha256": "77abf771433c6f397b1409d298ded3f5b132ff4e62545e8245f407f0b43e9a41"
+    },
+    {
+      "file": "src/ahsef/tests/test_information_gain.py",
+      "sha256": "4e5e8e285f2e68c720932c3434a32beca38b0f8b634b9de6132fbc5a3561e8b8"
+    },
+    {
+      "file": "src/ahsef/tests/test_layout.py",
+      "sha256": "796c6f71a6aa7df3ba64441d5bfb6cf06b4500524e7cb4cb684c5d85942122e4"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_calibration.py",
+      "sha256": "78736499f28428e3442e612b76d37fc1551b191d9aa3623e28b843422ce043e6"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_cli.py",
+      "sha256": "e9d5b1c5acb26fc89194a277d8726f3733b083ac0fe94d5e919b6a55c6ae2718"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_mapping.py",
+      "sha256": "278bd237a9fb13b379fca3c80e0ccd553e24fb466a395fc063200ecf24a004a8"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_provider.py",
+      "sha256": "8931a5e20e545df2a79ee372e344de777461df85988979b9e01beae9ccebcea2"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_routing.py",
+      "sha256": "d2e1e0dacc7379d98ac3f809e2f9dc945c30012bba9b903281c72f722445ae6a"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_samples.py",
+      "sha256": "4d5306cdbdab08eea4e6d2e46f1b5eb80320a675524ad853e268eaf0e7b991f7"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_schema.py",
+      "sha256": "128d2d7a5687b5fb979ebdd9316077d5bbb0a836aabb734be3d6f7552c755dab"
+    },
+    {
+      "file": "src/ahsef/tests/test_llm_uncertainty.py",
+      "sha256": "472fa527a32b7e893dbce324e83965665a0f22150e5c46c942344f8948242c18"
+    },
+    {
+      "file": "src/ahsef/tests/test_milestone_estimator.py",
+      "sha256": "8e0059d6288e9d70c8b063b9720cb05cd09d36c68ec6149df060d1f9ec7a9cf9"
+    },
+    {
+      "file": "src/ahsef/tests/test_milestone_phase_de.py",
+      "sha256": "b8157aeffd58a5b89560ae05eb690e6f937ee6629805f5c4f57ef4117de89ef2"
+    },
+    {
+      "file": "src/ahsef/tests/test_milestone_phase_f.py",
+      "sha256": "2dff927f5da83ac4c993c99e7929b383948ca3d030621832190ed013c4f4159f"
+    },
+    {
+      "file": "src/ahsef/tests/test_milestone_targets_budget.py",
+      "sha256": "361bb07cd41e8031146cb1c16eed8ce2cd0a42a0d5b55d43379c7843a4f7e542"
+    },
+    {
+      "file": "src/ahsef/tests/test_ollama_provider.py",
+      "sha256": "5dff53d9a2c0f318020b47c25759450dc59e688ff81b280885351f5bda1de6a1"
+    },
+    {
+      "file": "src/ahsef/tests/test_routing_log.py",
+      "sha256": "5837a7c94ad06b48bf8ac7d13365f2a7a2421bc2b615b7400ab1bcce27a7909e"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage2_pilot.py",
+      "sha256": "be21442f2c04a81dafbbb005a2bc01a3b06d634dcbb6b53ab0f0a1351c96b524"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage2_report.py",
+      "sha256": "a635a44ccfcf50195529a1204525df945d064f30bcc6e36d24cd50bffe5f2b85"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_features.py",
+      "sha256": "acc45019f1b9ad679897a0887a19e2030a24137c46b7977f603d50b09729978f"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_freeze.py",
+      "sha256": "50897bd748fbd6b8ea297ec2c73ef3026d6641a62137450a3cedded91d733f1c"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_hsig.py",
+      "sha256": "fa5a27baa2a34e4d5670c831c1f98e0b8a3107d9e9b80917f67acd312036d508"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_integration.py",
+      "sha256": "e2e878c73455e6ad43bf7a34168c2fba74b49d85ffae18e4d00c0f17b08e40aa"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_oracle.py",
+      "sha256": "9335b4c4170fd8c1dad1c070b6fb017b38ec934a6f512a0c649e7f49c1b8afab"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_pool.py",
+      "sha256": "a2823053457b75b503275ea9c2f6d50e298759869cfbf14f5f567cd905c857a2"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_report.py",
+      "sha256": "258e5631a405b7819727a794c3bd6c2ce2ac25ea55eb01a03031339cca1ef72e"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_router.py",
+      "sha256": "898a00420c759f1308ca149763059e0d77609f0db79eb3f005788009a9b024df"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_selection.py",
+      "sha256": "c43b7d2f1f3316bf352edb9e6b196af4133860f8701b3cbfc779b99cf3916ca1"
+    },
+    {
+      "file": "src/ahsef/tests/test_stage3_ugapr_gate.py",
+      "sha256": "0a26473d5398d928679e265df6c394719a66825577e2fcd92b81efc922f4a3f9"
+    },
+    {
+      "file": "src/ahsef/tests/test_uncertainty.py",
+      "sha256": "ba392fca4b92f0f62a307a516db1cf76351ca7890c6dc9b21eb2ae532c8a65f1"
+    },
+    {
+      "file": "src/ahsef/ugapr.py",
+      "sha256": "ca286b9c492da7fc2288190ca43d1d289e283a6808e85932dcfca4d994e2fdd3"
+    },
+    {
+      "file": "src/ahsef/uncertainty.py",
+      "sha256": "7625b1fe636c8833ac0bb3df433fc08016c8a0aea9995f7b727702bd503097e3"
+    },
+    {
+      "file": "src/analysis/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/analysis/statistics.py",
+      "sha256": "b05cd61ad8fc3a1537e36a55124899468744ee8124662ce4aa8d75f8e623ab3f"
+    },
+    {
+      "file": "src/common/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/common/constants.py",
+      "sha256": "93d931cff814d805fbf797204ddbbf3ca8d81d0b35af4c95c3ccbec7c7730f3f"
+    },
+    {
+      "file": "src/common/experiment_layout.py",
+      "sha256": "789ecb66bb59b662f073b8725473fcc1d6b6ec60af99e5908c90abd274a40339"
+    },
+    {
+      "file": "src/common/labels.py",
+      "sha256": "9de21bd929b865df59f4b99deb01e88333359428e900e4f1d9bf7e8190404afd"
+    },
+    {
+      "file": "src/common/models.py",
+      "sha256": "d8a60f32fa2f4a0d9e61425961ba45ca3594ed61ca5c9e6705b18c13841f21d4"
+    },
+    {
+      "file": "src/common/paths.py",
+      "sha256": "1fa081a6c842107d961b3c0319ce1b6f26019a2b4be0eaa2f29a4f1a154dbe40"
+    },
+    {
+      "file": "src/common/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/common/tests/test_experiment_layout.py",
+      "sha256": "61c33c6860699922fc311b2519051534f278571c2f94131152a8f84831275204"
+    },
+    {
+      "file": "src/common/tests/test_labels.py",
+      "sha256": "f4d1ed365edcdc54a4917b12ea815a7dd9b8e23a6f1230feaede1d9b0c220f83"
+    },
+    {
+      "file": "src/common/types.py",
+      "sha256": "59ee7541ed2a25d5e7515013873f50bc846d0385f2d1543a445d79de2a5e49f9"
+    },
+    {
+      "file": "src/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/data/audio_dataset.py",
+      "sha256": "a0230c333c5c8c4b978bfd0fa3b21da165ada9843012f9216dbd9ace3d42b469"
+    },
+    {
+      "file": "src/data/cached_feature_dataset.py",
+      "sha256": "38c535c24f9ea2292182549c5905abb5e8a4fd704f1f22022bcb2bed988304bf"
+    },
+    {
+      "file": "src/data/dataloader.py",
+      "sha256": "c49cf357407dd2648f5263853500dcff65b82432e508559b20394b610c6290c5"
+    },
+    {
+      "file": "src/data/dataset.py",
+      "sha256": "a7cb8e8a437af42eeb2434fe180fa8144a1f1a6c3f8b3da362a6895a7f5aa6b2"
+    },
+    {
+      "file": "src/data/datasets/__init__.py",
+      "sha256": "89b8ad9132429cd071e78b303ae1e9c555fdd87b7e40b911eca53e90e4fe2300"
+    },
+    {
+      "file": "src/data/datasets/base.py",
+      "sha256": "4cfe9e1ecd5262e43f3d1dab7336a6599694d05ebcc2322edd766459a62329b7"
+    },
+    {
+      "file": "src/data/features/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/data/features/logmel.py",
+      "sha256": "e2a4cd68f7a4a35d2e0a9bd61ad3680e86883a1edb3bd6d4b13d41dc033389da"
+    },
+    {
+      "file": "src/data/features/text_tokenizer.py",
+      "sha256": "0a701af1c380d5b6ac7763e8c424c3549b98c5767508b38104f495df405758ac"
+    },
+    {
+      "file": "src/data/features/wav2vec2_features.py",
+      "sha256": "7d9d2d017f4f4949f8773829d0b7cb7773fcd5ccc9d00ce13c755237df263fd1"
+    },
+    {
+      "file": "src/data/image_dataset.py",
+      "sha256": "04cde10b9cbe46040c7b8103d470a42412da3cf2d00f0a1b15548b3f0d4a9bb9"
+    },
+    {
+      "file": "src/data/loaders/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/data/loaders/audio.py",
+      "sha256": "d3ce1ed9e66edc47406b57a12af0a1da82c7d2072d5c435862e5dc47236878a8"
+    },
+    {
+      "file": "src/data/loaders/image.py",
+      "sha256": "351de02bcccde7df2beb2aa7315fd78f243b17c61834d88866ef8dc9b67f556a"
+    },
+    {
+      "file": "src/data/loaders/mosei.py",
+      "sha256": "febee1b4dc73f3d59b3ff5ff551819e1efa9e2dcf48076c8ba8cffeff3e72425"
+    },
+    {
+      "file": "src/data/loaders/mosei_loader.py",
+      "sha256": "e5f8036b799a7656354b00e42d131ffdbff8c63cb908eb752d47555ef43b1f06"
+    },
+    {
+      "file": "src/data/loaders/physiology.py",
+      "sha256": "c236cb08632b2eba451f832ae04d8de3c07a9b93c502ae23778aa502c812f1b4"
+    },
+    {
+      "file": "src/data/loaders/text.py",
+      "sha256": "9e7bd6c70845ceefe8b3a0bd8db6831192c4682279fc95d857bcb14c1ed92c5e"
+    },
+    {
+      "file": "src/data/loaders/video.py",
+      "sha256": "0898a9649ef29c20aeaf8a1d2d458c1b76968bf059e2e2979e1af6369a9b7d39"
+    },
+    {
+      "file": "src/data/modality_dataset.py",
+      "sha256": "aa0c2d472c77791ed4cde6571c9ca6ebde15504d42b034e51d285e78f19136c9"
+    },
+    {
+      "file": "src/data/physiology_dataset.py",
+      "sha256": "e4df991cf93bc346a69e0e2b69277b8aabfa601e4ae245fe2e93a2b9e00dca23"
+    },
+    {
+      "file": "src/data/records.py",
+      "sha256": "10aec5a5fbda14eb4bf0057bb70d1d9a64295b5da54da064676dfc38b7aebfcf"
+    },
+    {
+      "file": "src/data/resolver.py",
+      "sha256": "c5c389746f657b2fe37a2c6055188eea6a6c9f979415cb22d5d4e953a2eea943"
+    },
+    {
+      "file": "src/data/test_resolver.py",
+      "sha256": "97caf35b663bba9ae201595456acc9329bc3c60dcbf03d812b236db99d469c50"
+    },
+    {
+      "file": "src/data/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/data/tests/test_dataloader.py",
+      "sha256": "d78f853a7f07bebc0d95e9b172631fca2061e62015ef05eb32669cd423587529"
+    },
+    {
+      "file": "src/data/tests/test_experiment_dataloader.py",
+      "sha256": "ef94107be4908e981bcebe55f228954abd296a4a7d173432f1067cebc0944ece"
+    },
+    {
+      "file": "src/data/tests/test_features.py",
+      "sha256": "a9a6b6c355947baa9f17e8227255b3a0a7d70252f77f870e3f2acfb9c2f1793b"
+    },
+    {
+      "file": "src/data/tests/test_image_loader.py",
+      "sha256": "e8f5a9ca38acb5b8168a64a718ccd1d033468921dab2ac65b803da074e84dccf"
+    },
+    {
+      "file": "src/data/tests/test_mosei.py",
+      "sha256": "7a21c67faadd02d901ea3ca07a7b120b8391e69fc57938dbcc0d75666e3897ae"
+    },
+    {
+      "file": "src/data/text_dataset.py",
+      "sha256": "a3f6f3e295aeaf7057dada7acbd39ae7bd057fee647f97612a641474eb4ae2d7"
+    },
+    {
+      "file": "src/data/video_dataset.py",
+      "sha256": "886b87ea2c65fb27c83bf3a7820da09893fe5169e53c902c67715d9f2cbd3cd7"
+    },
+    {
+      "file": "src/hsen/__init__.py",
+      "sha256": "403ff0c379d545de687f7caa185738b54638bbce2c194b14b79037c8be943087"
+    },
+    {
+      "file": "src/hsen/ablations.py",
+      "sha256": "8e5bb7921130237525482cbe7b56754204365df43340f4bf1573b992dde4e83f"
+    },
+    {
+      "file": "src/hsen/audit.py",
+      "sha256": "10557e62e7326bc03a737c927f23d203eea7681d258a7966721d60036db9a68a"
+    },
+    {
+      "file": "src/hsen/cli.py",
+      "sha256": "510c805db4b5e157b40863348e6e4f0dae13c5c850223d52af307e6d2cdd19c7"
+    },
+    {
+      "file": "src/hsen/counterfactual.py",
+      "sha256": "3d9c471eaf6f3773f57456cf3696e743fe2e69055c567ca1aef9c63a141b64eb"
+    },
+    {
+      "file": "src/hsen/data.py",
+      "sha256": "be9de6aab103b6e7e854b183c8c058b661779436db3e65a7ee7b059a34097bb9"
+    },
+    {
+      "file": "src/hsen/evaluation.py",
+      "sha256": "a17e60058fdf5b02ee6b4088ca6eb601e9828e8be6fe27e420bd61edfa347342"
+    },
+    {
+      "file": "src/hsen/evidential.py",
+      "sha256": "c034e522c8964023611273ee242d9d2ffc242520a761c4f78ddeb95e4e105134"
+    },
+    {
+      "file": "src/hsen/experiment.py",
+      "sha256": "9bdcc9c3d0c7478c61ce81d3f40d7a685200e2a21ef7813faf240a550c7dd775"
+    },
+    {
+      "file": "src/hsen/export_subsets.py",
+      "sha256": "1c4760c38dbc84e98f0494248aface72838dcbd38af0e3d96e3bf29a43268ac9"
+    },
+    {
+      "file": "src/hsen/extract.py",
+      "sha256": "495d261674edaba41a2b215750038ad918137401bb86675cdd79fb660384c082"
+    },
+    {
+      "file": "src/hsen/features/__init__.py",
+      "sha256": "9fd0b6d5f4fddb0b23a1923afb89aed7636cc2653be050081f5e19a197785340"
+    },
+    {
+      "file": "src/hsen/features/audio_emotion2vec.py",
+      "sha256": "89b826f305bfcd995ca5af52cfced60dbd3623fbe47bc2692cfdc853f4c502dc"
+    },
+    {
+      "file": "src/hsen/features/base.py",
+      "sha256": "92a54cb706c3dbd73b8bc6010f0c0d73adbdb2be799ab1fc9785bbffc0639d49"
+    },
+    {
+      "file": "src/hsen/features/store.py",
+      "sha256": "46d0199fcc0a181f343efdc30df9b207e57c46f21d84e3c05bb15d72eec729de"
+    },
+    {
+      "file": "src/hsen/features/text_roberta.py",
+      "sha256": "18ff0469c0439fac48baa73495d3b5ecfaa81d19562f9ff6157aa7bf032fcd35"
+    },
+    {
+      "file": "src/hsen/features/video_face.py",
+      "sha256": "0762293e8929ca3a7a36b435aa1e1545cf61771ad279018b426881c2ee449a5d"
+    },
+    {
+      "file": "src/hsen/features/video_hsemotion.py",
+      "sha256": "bf7f6fda33eb0a6904e45a4db5e14a2e176aa4a5aed614e25c679413b42cf015"
+    },
+    {
+      "file": "src/hsen/imputation_acquisition.py",
+      "sha256": "064cabe9c5c117ea3f223da1a01b26adfbc11d3b76db3b773390d8a561a3646b"
+    },
+    {
+      "file": "src/hsen/labels/__init__.py",
+      "sha256": "5ff40f356389c7af8891c52430ca53819d92fb368b7c44742be91504828ad308"
+    },
+    {
+      "file": "src/hsen/labels/base.py",
+      "sha256": "d19d892e2cd65b697fc4bf7d03db6a8acda98268fe841b0dc3224ef448cd2040"
+    },
+    {
+      "file": "src/hsen/labels/cremad.py",
+      "sha256": "9d68263e6a1c47e165d2ec5c358f7a3ef415722886ec64394924f0dbaa7f24fc"
+    },
+    {
+      "file": "src/hsen/labels/iemocap.py",
+      "sha256": "14f88227f890e7a76ca0a576679f70f1077d9a6bda5dfbef34a9a03d754a1021"
+    },
+    {
+      "file": "src/hsen/labels/meld.py",
+      "sha256": "e0f475f59f14eadd999ae86952292bcb3fa4e3778a331dd95f630b329c89ce0d"
+    },
+    {
+      "file": "src/hsen/labels/mosei.py",
+      "sha256": "3a69e65348d00f4a33a4b92248931766441ae2711398bca75d8220de9b1a8913"
+    },
+    {
+      "file": "src/hsen/manifests.py",
+      "sha256": "ef482bd0d9a00f1d650f527248bc75ad7e0be4449235a6ca65fe4b99bb215a90"
+    },
+    {
+      "file": "src/hsen/models/__init__.py",
+      "sha256": "a2661858ca64f1c0281465d3f05bf9290950da05ad812b40daf3458bf43824e2"
+    },
+    {
+      "file": "src/hsen/models/fusion_variants.py",
+      "sha256": "e81d4b7d28640be5c81444a43fcf22f0c19e3474da19025bd98c0524b3be41ae"
+    },
+    {
+      "file": "src/hsen/models/hsen.py",
+      "sha256": "1774d65e0d7bb1c4d7a95c96d7b8f208ad7f5438cbaa900a9af9882583dd63fc"
+    },
+    {
+      "file": "src/hsen/models/husformer.py",
+      "sha256": "bc2f651fa1c2beea5b6d17b24be2078f9d3a5a6f0d7ee30fa9decf51111622f5"
+    },
+    {
+      "file": "src/hsen/models/projection.py",
+      "sha256": "8da82e7b002396dda3ab5b27fa0d0f7743aa5cac90c36aff6b54309bcb2449d8"
+    },
+    {
+      "file": "src/hsen/mosei_features.py",
+      "sha256": "783008f986670fea7bd1f2276f8ea07e2f5c45f3a7252cab3c98235fcf105c67"
+    },
+    {
+      "file": "src/hsen/routing.py",
+      "sha256": "569bcf747c0595eb004c640b8cefda100cc04a317b4828001c99f89897363fdf"
+    },
+    {
+      "file": "src/hsen/seed_variance.py",
+      "sha256": "e7aad21ecc5dd8b9cba420b8156770c1a1ecbd2faa3f51e9e44ea670f4d50fe8"
+    },
+    {
+      "file": "src/hsen/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/hsen/tests/test_cremad_protocol.py",
+      "sha256": "a200a8b5bed248e000e0495b42d976119654d5d586809896e101fc492403e8b6"
+    },
+    {
+      "file": "src/hsen/tests/test_hsen.py",
+      "sha256": "2f16e9e4c5413efd3dfd8e349da1b59b65eb5dda9a94965448d8a75696279a0e"
+    },
+    {
+      "file": "src/hsen/tests/test_meld_protocol.py",
+      "sha256": "0d19ee133266fe71908412ff2a174f0b48ac37d265c77e2164a0943732e071ce"
+    },
+    {
+      "file": "src/hsen/tests/test_routing.py",
+      "sha256": "146914c2faac99a959ae57ee7fd34fdf11c5f607774936e52d54fbb169c923ed"
+    },
+    {
+      "file": "src/hsen/tests/test_seed_variance.py",
+      "sha256": "7c1afaafa350cfc4d1e02ceb2842e43ab774801d98085b52a42b782034628027"
+    },
+    {
+      "file": "src/hsen/tests/test_standardize.py",
+      "sha256": "69ca4713d4362724a04c7218c89c67481cb17fbb61dfccaecfca801642d0097f"
+    },
+    {
+      "file": "src/hsen/training/__init__.py",
+      "sha256": "436b874cbc75529106839b3d2b96518c7f00af00cb101e16523e66cfa65df6af"
+    },
+    {
+      "file": "src/hsen/training/checkpoint.py",
+      "sha256": "80db842adb3a3f93dda66ed14117d81f104d4a59230e9ba25a2bdf0cfbea95b9"
+    },
+    {
+      "file": "src/hsen/training/hsen_trainer.py",
+      "sha256": "d2a35d004978938219515331fdd97326d9f5dcc7805ff138a587f0db72457dc3"
+    },
+    {
+      "file": "src/hsen/training/losses.py",
+      "sha256": "66d7f3933a85922ee557660ed47ffebdb94ecd32bdff9addbd048cc314af9aea"
+    },
+    {
+      "file": "src/hsen/training/metrics.py",
+      "sha256": "132d713e072a842befb678e236abc7be1c722693859386b183ae79a94da3e2fe"
+    },
+    {
+      "file": "src/hsen/training/runlock.py",
+      "sha256": "d9ab06c835692439242342112a7f618ddfaa7ec8f10b4659e39653e96aab3dbd"
+    },
+    {
+      "file": "src/models/__init__.py",
+      "sha256": "171ec5af7778e0aee652bbfafda443179a5d23370e7908c37ffdfb2056128486"
+    },
+    {
+      "file": "src/models/baselines.py",
+      "sha256": "5f4171b13939b94a8a48568350677a642f0428dd6bc158ba656cc09e852e8d34"
+    },
+    {
+      "file": "src/models/encoders/__init__.py",
+      "sha256": "abbce6ef434ff0c21d031015b83eacfdc9a5fb03a9221fe44fce729b578a3da6"
+    },
+    {
+      "file": "src/models/encoders/simple.py",
+      "sha256": "9dd9aaeefcc4f222b92f9a549f47b60d7b2de019a63b2fa8f7c34099186c36b3"
+    },
+    {
+      "file": "src/models/multimodal.py",
+      "sha256": "30428499f952f60653e62a96a395b87ce125b3ff59ebd038c85876257bf96ff3"
+    },
+    {
+      "file": "src/models/strong_experts.py",
+      "sha256": "a93c159a9c39964bcea3a7a98353c028df4c2919b9e3d05be7726d4a5b1c4b40"
+    },
+    {
+      "file": "src/models/tests/test_baseline.py",
+      "sha256": "f23c72c153f67c13bf0ceb431e48171a0a3eaae65eccdfec58601d46e0fb90ad"
+    },
+    {
+      "file": "src/models/tests/test_baselines.py",
+      "sha256": "56de5f502ed8e4d8866622fc343674492a2931b6e2244beeee41ce705cc5d85a"
+    },
+    {
+      "file": "src/models/tests/test_image_classification.py",
+      "sha256": "3b004561fb07782e2b520aee5df7cdf71019474d8eec11008cc3eb3a7410a398"
+    },
+    {
+      "file": "src/preprocessing/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/preprocessing/adapters/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/preprocessing/adapters/affectnet.py",
+      "sha256": "1e36f541eb2300bd915f45632e1edd9281d26ad730aa8b670976b64166336f80"
+    },
+    {
+      "file": "src/preprocessing/adapters/cremad.py",
+      "sha256": "6248d46f6bf358c4452f25c0a10653f171fcc485099170701abb390d8c00eedd"
+    },
+    {
+      "file": "src/preprocessing/adapters/ferplus.py",
+      "sha256": "0e04344695cec1757a94a62b696508c0466b0cad342ea811097ab1d33386a4a9"
+    },
+    {
+      "file": "src/preprocessing/adapters/iemocap.py",
+      "sha256": "b281b103bdeff0036c34d975fddaa745378d9fdc3ecaffdc9ba7ee099b6903d6"
+    },
+    {
+      "file": "src/preprocessing/adapters/meld.py",
+      "sha256": "792d71554d0cd14b98ddcdaaee4b5a28dcc7cccd4e0556de7b1c8e830cac1d95"
+    },
+    {
+      "file": "src/preprocessing/adapters/mosei.py",
+      "sha256": "d81fcf44295ee5a504aac78b1b8f4b0a8f9268014c956b72ab6a10d9e5abf76d"
+    },
+    {
+      "file": "src/preprocessing/adapters/podcast.py",
+      "sha256": "1c677a07a1dbd9257628af5cbec884838f2befd9190146c0aefd78d387f5ab55"
+    },
+    {
+      "file": "src/preprocessing/adapters/rafdb.py",
+      "sha256": "3a3e106d7f38a80b9ea94088f625f339262d128ba3f69dadf4e7b3e2af614fe3"
+    },
+    {
+      "file": "src/preprocessing/adapters/ravdess.py",
+      "sha256": "e388310a9f388cbafeaa3d9b87c89c9273b78e5e5973f4548343c3c78d6cd162"
+    },
+    {
+      "file": "src/preprocessing/adapters/wesad.py",
+      "sha256": "0e1f54d9cbb7c6a469bd7794339f8d64ca734b5fab1d2b963b484642ea5bc973"
+    },
+    {
+      "file": "src/preprocessing/core/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/preprocessing/core/base_adapter.py",
+      "sha256": "c86eec133da7eab9e3c42d6028c375785f4abe88da1da9423661be52111df811"
+    },
+    {
+      "file": "src/preprocessing/core/master_builder.py",
+      "sha256": "2d6a20b337d3be8b85a909dc9cc5a80502df45b70f7b0154b43640e7ac6851b8"
+    },
+    {
+      "file": "src/preprocessing/core/pipeline.py",
+      "sha256": "143473b6193e6c2210a28b737c191bf4e9c8eead5b92dd920af92a6801b58807"
+    },
+    {
+      "file": "src/preprocessing/core/serializer.py",
+      "sha256": "c03d4290ccccb9e8a3c959579c0def40f128f8f0cdfcb85983869ca05f8f45fc"
+    },
+    {
+      "file": "src/preprocessing/core/validator.py",
+      "sha256": "29d672aeef6733785848fde1bd4701705314cf2ed83d6e7c7e5af99e33826d7d"
+    },
+    {
+      "file": "src/preprocessing/emotion_mapping.py",
+      "sha256": "174d9927d1f017bba85844f9b9d54be697c8c1d1b92ea6c7d0e8ff3fd7fc4c4b"
+    },
+    {
+      "file": "src/preprocessing/generate_metadata.py",
+      "sha256": "9ad094c61c293f2aee9315707c04ab568ec0ada56bb6049af2c19d8bd8ebdf9d"
+    },
+    {
+      "file": "src/preprocessing/manifests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/preprocessing/manifests/manifest_generator.py",
+      "sha256": "78bdb7d6df547c4d982d21134dab0ad6e9bb424af5d92dc46d7cdeaf9c4fccc2"
+    },
+    {
+      "file": "src/preprocessing/manifests/run_manifests.py",
+      "sha256": "44aae985c1d66bcf7924581b86dd142789ed2d69057058853158cafeeb952dc1"
+    },
+    {
+      "file": "src/preprocessing/manifests/validate_manifests.py",
+      "sha256": "661fecc2847c258e8170dfc56e11bba1c7d60b199a97d8940749499bf00d8cb5"
+    },
+    {
+      "file": "src/preprocessing/registry.py",
+      "sha256": "091647840ae51ab8a8c7cf50f38b86052cbd5e771c533e4e5a1e55b6e61bb749"
+    },
+    {
+      "file": "src/preprocessing/sampling/__init__.py",
+      "sha256": "f99d0d416c3f485f8b625582fa55d26b061cc7e91c064d5e35da79f2856fb7b2"
+    },
+    {
+      "file": "src/preprocessing/sampling/allocation.py",
+      "sha256": "68cc25f0a16d211425a9fcf3f617ead3717be11c2b893d41518fde5cb1d3938f"
+    },
+    {
+      "file": "src/preprocessing/sampling/physiology_windows.py",
+      "sha256": "4061c21fa7132d9e4a26f7c4dd86ca524e5a7891fb44498d21ae126939a50c1f"
+    },
+    {
+      "file": "src/preprocessing/sampling/rules.py",
+      "sha256": "e3fe27d914693bbc8a2e5619e11a3074d22baf3f41f30f5d2bd892e5642b3dc8"
+    },
+    {
+      "file": "src/preprocessing/sampling/run_physiology_sampler.py",
+      "sha256": "ad439a3a0c1d0a0e578535e784868f1dd47c10b926b4a709606736b87e993cfb"
+    },
+    {
+      "file": "src/preprocessing/sampling/run_sampler.py",
+      "sha256": "5d0f9a4cc26764c429a1c02e2d82b4712ac1c039885ce0b6cb70ace55783deaa"
+    },
+    {
+      "file": "src/preprocessing/sampling/run_validation.py",
+      "sha256": "e18eec45ce516979e4e5c914ea25a802b961de52265729176b3a1bfa8f8ea660"
+    },
+    {
+      "file": "src/preprocessing/sampling/sampler.py",
+      "sha256": "491c2ed84c7cfc04ee44dcf6cbbcd6f69412753669e2697141da74ae6a475175"
+    },
+    {
+      "file": "src/preprocessing/sampling/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/preprocessing/sampling/tests/test_allocation.py",
+      "sha256": "30946b7237aafb792ecd5e6783aa55221a80af1bceb2eca987f663aeb8ca8486"
+    },
+    {
+      "file": "src/preprocessing/sampling/tests/test_modality_sampling.py",
+      "sha256": "e95c0f1f4d18c67886d3ff379f3831a2f1a188ca457a4f18be47a9146dedf9b7"
+    },
+    {
+      "file": "src/preprocessing/sampling/tests/test_physiology_windows.py",
+      "sha256": "62146e432f63d55ac687495b970d683bc962699478879991917632b3c75c7e3b"
+    },
+    {
+      "file": "src/preprocessing/sampling/tests/test_sampler.py",
+      "sha256": "994d9816119347cd10ad1f7699312439ddc7ea478b4e85b3348883edc4317df0"
+    },
+    {
+      "file": "src/preprocessing/sampling/tests/test_validate.py",
+      "sha256": "2335a23342fd5e8138664d2a44753a750ea3b893ee369718d817e3d050b054da"
+    },
+    {
+      "file": "src/preprocessing/sampling/validate.py",
+      "sha256": "3e0ba29c05426f38c37e640af873770c90cb3850f03b328e065a9947be835bf9"
+    },
+    {
+      "file": "src/preprocessing/sampling/validate_physiology.py",
+      "sha256": "4f091a1342c0ba8ee27690da54070eda48e8f7f33cef3405e68938dae279c738"
+    },
+    {
+      "file": "src/preprocessing/standardization/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/preprocessing/standardization/experiments.py",
+      "sha256": "96a53c76ca05ba8973cdbf28f5c81fab8b4493b12a2d90a4d26038c1ec645d70"
+    },
+    {
+      "file": "src/preprocessing/standardization/run_experiments.py",
+      "sha256": "71da699a1e5ca864db1c387e5030105092a079f82642bbc8e41fd7ce8003ff5d"
+    },
+    {
+      "file": "src/preprocessing/standardization/run_standardization.py",
+      "sha256": "aee71af6682b1210ae5cb8798bdc8c90cd3de2d5f8dd4ca322b80a19a3317de8"
+    },
+    {
+      "file": "src/preprocessing/standardization/splits.py",
+      "sha256": "e45446596c2891042187d1a46bc602d537236dc19534562ddbb30a981772f10a"
+    },
+    {
+      "file": "src/preprocessing/standardization/standardizer.py",
+      "sha256": "31282065f9da02c5f8cc18a68629712dc9ae59c8d0527380c137de4de0232e2a"
+    },
+    {
+      "file": "src/preprocessing/standardization/targets.py",
+      "sha256": "934049f3e5dee1e9c23b432dda6c523a6096f8b22592bdad32a8cdaff962f061"
+    },
+    {
+      "file": "src/preprocessing/standardization/test_experiments.py",
+      "sha256": "0e32e141e8ca050a2821a2e08acf0ab7837e9d4a4cf6188c5ab095bf929a31c8"
+    },
+    {
+      "file": "src/preprocessing/standardization/validator.py",
+      "sha256": "7073687ccb2484128622ce6c56d48db70081e021384ee49b468c9e3dfa348765"
+    },
+    {
+      "file": "src/training/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/training/audio_experiment.py",
+      "sha256": "48de308833e1295a7edfba2ae6ec626186cc941be7a8a243eeaa04d387a67e61"
+    },
+    {
+      "file": "src/training/audio_strong_experiment.py",
+      "sha256": "7cb1e9a442967cae366ec6cb1ab848d853676f9557a9ec65dce7437c01b11bb9"
+    },
+    {
+      "file": "src/training/audio_strong_manifest.py",
+      "sha256": "fc84a44e23dfa26f072ff2a0c80cb524923c7464fc1395ba21d549f8079a7862"
+    },
+    {
+      "file": "src/training/base_experiment.py",
+      "sha256": "061efb67aada4b8db29c67bfc45e3f1b8a7343433176afef50499716719055b8"
+    },
+    {
+      "file": "src/training/checkpoint.py",
+      "sha256": "453826695041c9ace41624fb1fee5b0a9a8e60a14361f0a11bb1deb6f9d0b6f4"
+    },
+    {
+      "file": "src/training/classification_evaluator.py",
+      "sha256": "ed10de43edbc24f556b70008992dee6bf2e97354bd6a287ea2be0a279947878d"
+    },
+    {
+      "file": "src/training/classification_trainer.py",
+      "sha256": "bcd8b0a4e18f74fc36b9f1a870f036597871dac4517cf68a860bb2976d95a00e"
+    },
+    {
+      "file": "src/training/early_stopping.py",
+      "sha256": "db4b885a299115a7cc20683927776a3593ef0c617a7ee3a52b2fac3cefe7d042"
+    },
+    {
+      "file": "src/training/evaluator.py",
+      "sha256": "bf2130c5e9e2691a0f50764d7faafc7c9cf21f738aa2c41f26e19998e11e5e0a"
+    },
+    {
+      "file": "src/training/experiment_cli.py",
+      "sha256": "b53fc08bf1868c65f3fb145801bbd456f5b8d94746f32402ed7003c0ca56c1ab"
+    },
+    {
+      "file": "src/training/experiment_logging.py",
+      "sha256": "f360ad93907a6913dbf0a05fb21fad2a29eac0f080f53949f8abca2ce0ff3783"
+    },
+    {
+      "file": "src/training/experiment_summary.py",
+      "sha256": "924a097356c9eaa8719dcd2763ba8d07d18bf1fd1b0eb73c82c8b4abba8bfa8d"
+    },
+    {
+      "file": "src/training/extract_audio_features.py",
+      "sha256": "16024def2bd0c14c6e67eff33513e07ca0e3c435111f00066e5a252166dfa2dd"
+    },
+    {
+      "file": "src/training/image_experiment.py",
+      "sha256": "58304bc5827e61e320b99b6cc5ebe06e9b470e9de73c63385c4fef543c23e005"
+    },
+    {
+      "file": "src/training/metrics.py",
+      "sha256": "a9b81d34b1fa760e34854f90804aefe217f08452727591833835e4cb72c1048f"
+    },
+    {
+      "file": "src/training/modalities.py",
+      "sha256": "c90612f20416dc9bdb46c2572f45535b2c49d6af1a2b0490886730f3984e1653"
+    },
+    {
+      "file": "src/training/physiology_experiment.py",
+      "sha256": "16c6909935239efa893d6de91c2fbd56894b27616e82ed587da15cd024a073ff"
+    },
+    {
+      "file": "src/training/run_audio_experiment.py",
+      "sha256": "473852d25b25d025708df9a41bd7917d87e2b5802cd41c2f93ab8d0d956b0e0a"
+    },
+    {
+      "file": "src/training/run_audio_strong_experiment.py",
+      "sha256": "6b5d6633b7c55dec21c529843d608d3e0103178434675c10ffb53c4231801a55"
+    },
+    {
+      "file": "src/training/run_image_experiment.py",
+      "sha256": "92d7fe38ac1ff8e2b1a2f835b814b4dbdecd38b9a6a83cee94b631a0950a05c1"
+    },
+    {
+      "file": "src/training/run_physiology_experiment.py",
+      "sha256": "cb9461ced20922c8d5d672dc08aa32fdf87a8110091453d1b9a1c1c20badeead"
+    },
+    {
+      "file": "src/training/run_text_experiment.py",
+      "sha256": "829d194b9221c205e3f49022178c54f3653dcfa895d03543322573f04e88c967"
+    },
+    {
+      "file": "src/training/run_video_experiment.py",
+      "sha256": "a42a9b80f65ed3b55f284e0298d078088127d1fd19f5e7108d40382118c76a4d"
+    },
+    {
+      "file": "src/training/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/training/tests/synthetic.py",
+      "sha256": "5c65a204211411fc26628ed6ab4d671d3c9be99ef65e0faa3f1fc7e46ee988f2"
+    },
+    {
+      "file": "src/training/tests/test_audio_strong.py",
+      "sha256": "c65bdea2cd29d9119550ee00603315b506ccae3aafc6b2b29181fb2e4669c4fb"
+    },
+    {
+      "file": "src/training/tests/test_checkpoint.py",
+      "sha256": "9494744fe9cd61d6a391895d87eda8752291760cb800fb25fa47c2391594801e"
+    },
+    {
+      "file": "src/training/tests/test_classification_evaluator.py",
+      "sha256": "e747b2d1bdb54f2abf4f7d02de07f487bc6b0e1758727db743e620d34211f1fa"
+    },
+    {
+      "file": "src/training/tests/test_classification_trainer.py",
+      "sha256": "a07823d512f75960a5ffe632a1cc0515cd95c28c5394442ca59848aac44f185c"
+    },
+    {
+      "file": "src/training/tests/test_early_stopping.py",
+      "sha256": "fa9b2363171435da9799004e2e3cd5f33787f51ca58de5e61e65447f466c4489"
+    },
+    {
+      "file": "src/training/tests/test_evaluator.py",
+      "sha256": "a5fa9d4d6453cb190e1ba1a616130783ec0d1f31899e5d0f06878aa0cabcabf4"
+    },
+    {
+      "file": "src/training/tests/test_experiment_cli.py",
+      "sha256": "e39b09a095f288ca22669375e560c4ca1d4470baa6ea440d6482db4ffb4afb22"
+    },
+    {
+      "file": "src/training/tests/test_image_experiment.py",
+      "sha256": "d8b42a39a6f6d571c48f0f6bc91c9f10dc5805fff42c3580e7806e9eb36cf77e"
+    },
+    {
+      "file": "src/training/tests/test_modality_experiments.py",
+      "sha256": "9b0c3ea1bdb7c0ce69603386c16ea875b13ededeaa8fabdab6310392fec0a4cf"
+    },
+    {
+      "file": "src/training/tests/test_trainer.py",
+      "sha256": "7caa0b728439baafbe2b42c99a32d9b48ba59ea0588fb6da0d30887ca53ed562"
+    },
+    {
+      "file": "src/training/tests/test_training_smoke.py",
+      "sha256": "d195375bde15361e86eeb7613e9340e2ab967d11126c99b631c84f38dd438227"
+    },
+    {
+      "file": "src/training/text_experiment.py",
+      "sha256": "9c2b0f2052f6f4e5f472019ee17eed16d76272d8437bf0cb22af4c1a4bae9cc1"
+    },
+    {
+      "file": "src/training/train_baseline.py",
+      "sha256": "a135c6e4d033dc8f2a32863f17eef36d8a86e17520f834357c6a117d2a15cb61"
+    },
+    {
+      "file": "src/training/train_emotion_image.py",
+      "sha256": "164f4fb00d668c49726eec0b0e9cc738bfbc3923065bc338dc9add5b62b2ff60"
+    },
+    {
+      "file": "src/training/train_emotion_image_baseline.py",
+      "sha256": "35f1b377485534e714a0b631a97d8c39afa227a9128cc71eb38d9c77282d7a94"
+    },
+    {
+      "file": "src/training/trainer.py",
+      "sha256": "344963f8483576dd51d6c2798c1bf09bf1a64f549a13b54b8adae0ceafb6c8dc"
+    },
+    {
+      "file": "src/training/verify_artifacts.py",
+      "sha256": "ed20d612755456d23772f8c817206379abe78b407d7eff1f4a22fae831a2f414"
+    },
+    {
+      "file": "src/training/video_experiment.py",
+      "sha256": "cee6905ba3c914a231a7eab2cd94a8bae9a1e2dbfaf5c77d7d3461e931318d7e"
+    },
+    {
+      "file": "src/utils/io.py",
+      "sha256": "28275fd9e65e84a8cb7e87d836321bf4dbbcb6f700a8e5bb3a3bbbae2b90f5fd"
+    },
+    {
+      "file": "src/utils/logger.py",
+      "sha256": "31b48a1af6cac8fef407627cdf1eab080d63c47e3ec9b48db7daefdfb4a9acf7"
+    },
+    {
+      "file": "revision_lib.py",
+      "sha256": "889525e078b3ac711cd442001965ab08dd8037b2afe886138c6c21353662e9f2"
+    }
+  ]
+}

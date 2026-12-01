@@ -4,8 +4,10 @@
 # here is the CPU build (2.12.0+cpu) because the development laptop has no
 # NVIDIA device; the CUDA profile needs the same version from the CUDA index:
 #
-#     pip install torch==2.12.0 torchaudio==2.11.0 torchvision==0.27.0 \
-#         --index-url https://download.pytorch.org/whl/cu124
+#     pip install torch==2.12.0 torchaudio==2.11.0 torchvision==0.27.0
+#
+# (from PyPI: its Linux wheels bundle CUDA 13.0; the cu124 index stops at 2.6.0
+#  and does not carry 2.12.0)
 #
 # Keeping one version number for both builds is what makes the CPU-25% and
 # full-CUDA profiles provably the same architecture rather than merely similar.
@@ -28,6 +30,8 @@ torchvision==0.27.0          # supplies MobileNetV3 for the frozen face encoder
 # --- frozen encoders ---------------------------------------------------------
 transformers==5.17.0         # RoBERTa-base, text branch
 funasr==1.4.15               # emotion2vec, audio branch
+onnx==1.23.1                 # HSEmotion video encoder: graph edit to expose the embedding
+onnxruntime==1.23.2          # HSEmotion + YuNet inference (CPU)
 huggingface-hub==1.24.0      # snapshot_download() resolves the emotion2vec
                              # checkpoint; modelscope.cn is unreachable here, so
                              # audio_emotion2vec.py goes to the HF mirror instead
