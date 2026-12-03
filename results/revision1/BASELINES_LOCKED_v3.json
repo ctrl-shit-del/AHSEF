@@ -1,0 +1,3074 @@
+{
+  "version": 3,
+  "locked_at": "2026-10-04T14:11:56+05:30",
+  "status": "validation-only; NO test split has been read",
+  "environment": "conda env ahsef: py3.10.10 torch 2.12.0+cu130 funasr 1.4.15 transformers 5.17.0 onnxruntime 1.23.2",
+  "repo_base_commit": "b6a85900f160a3e87017dd420b4ec8074fee15d1",
+  "source_tree_sha256": "c6300ec7d32ff5d86b3d7d4ffa23829a3ffae4f1cae1a26881df4d15e80015dc",
+  "selection_rule": "per dataset: config with highest mean validation primary metric over 3 seeds among {base, stable, noweights[, regression variants]}; ties -> lower SD. Anchors trained with the selected config.",
+  "encoders": {
+    "text": "roberta-base, 64 tokens (fp 36a9170f) -- all three datasets",
+    "audio": "IEMOCAP/MELD emotion2vec_base 10 s (fp 77f444fa); MOSEI COVAREP container",
+    "video": "MELD HSEmotion enet_b0_8_va_mtl + YuNet (fp 9156a964); MOSEI FACET container; IEMOCAP none"
+  },
+  "supersedes": "BASELINES_LOCKED_v2.json: MOSEI text was container BERT with [PAD] frames; IEMOCAP config base -> stable",
+  "iemocap_erc6": {
+    "config": "stable: lr 5e-5, patience 10, 40 epochs, balanced weights, select weighted_f1",
+    "audio+text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed42",
+          "best_epoch": 22,
+          "epochs_run": 32,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_audio_text_stable_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5557495368233369,
+            "macro_f1": 0.5308530612771617,
+            "accuracy": 0.5535714285714286
+          },
+          "per_class_f1": {
+            "neutral": 0.4742647058823529,
+            "happy": 0.3356643356643357,
+            "sad": 0.6532258064516129,
+            "angry": 0.5919540229885057,
+            "excited": 0.5530864197530864,
+            "frustrated": 0.5769230769230769
+          }
+        },
+        "43": {
+          "run": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed43",
+          "best_epoch": 25,
+          "epochs_run": 35,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_audio_text_stable_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5558010195460175,
+            "macro_f1": 0.5278249518757337,
+            "accuracy": 0.5509259259259259
+          },
+          "per_class_f1": {
+            "neutral": 0.46236559139784944,
+            "happy": 0.30409356725146197,
+            "sad": 0.636734693877551,
+            "angry": 0.6248216833095578,
+            "excited": 0.5838779956427015,
+            "frustrated": 0.5550561797752809
+          }
+        },
+        "44": {
+          "run": "results/hsen/iemocap_erc6/iemocap_audio_text_stable_seed44",
+          "best_epoch": 20,
+          "epochs_run": 30,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_audio_text_stable_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5632971656585339,
+            "macro_f1": 0.5499640008402049,
+            "accuracy": 0.5621693121693122
+          },
+          "per_class_f1": {
+            "neutral": 0.4935064935064935,
+            "happy": 0.3728813559322034,
+            "sad": 0.7006802721088435,
+            "angry": 0.6204986149584487,
+            "excited": 0.5676274944567627,
+            "frustrated": 0.544589774078478
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.5582825740092962,
+          "sd": 0.004342840047035804
+        },
+        "macro_f1": {
+          "mean": 0.5362140046643668,
+          "sd": 0.012003714331965187
+        },
+        "accuracy": {
+          "mean": 0.5555555555555556,
+          "sd": 0.005878435461187573
+        }
+      }
+    },
+    "text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/iemocap_erc6/iemocap_text_stable_seed42",
+          "best_epoch": 33,
+          "epochs_run": 40,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_text_stable_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.48652031129551826,
+            "macro_f1": 0.45664204307161976,
+            "accuracy": 0.4781746031746032
+          },
+          "per_class_f1": {
+            "neutral": 0.4013840830449827,
+            "happy": 0.2966507177033493,
+            "sad": 0.498567335243553,
+            "angry": 0.5704584040747029,
+            "excited": 0.4648910411622276,
+            "frustrated": 0.5079006772009029
+          }
+        },
+        "43": {
+          "run": "results/hsen/iemocap_erc6/iemocap_text_stable_seed43",
+          "best_epoch": 27,
+          "epochs_run": 37,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_text_stable_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.4859874834306576,
+            "macro_f1": 0.46089661905186774,
+            "accuracy": 0.48148148148148145
+          },
+          "per_class_f1": {
+            "neutral": 0.38345864661654133,
+            "happy": 0.32124352331606215,
+            "sad": 0.5172413793103449,
+            "angry": 0.5586776859504132,
+            "excited": 0.4745762711864407,
+            "frustrated": 0.5101822079314041
+          }
+        },
+        "44": {
+          "run": "results/hsen/iemocap_erc6/iemocap_text_stable_seed44",
+          "best_epoch": 32,
+          "epochs_run": 40,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_text_stable_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.4865248170180575,
+            "macro_f1": 0.45519598455081195,
+            "accuracy": 0.4794973544973545
+          },
+          "per_class_f1": {
+            "neutral": 0.3873239436619718,
+            "happy": 0.28125,
+            "sad": 0.5014084507042254,
+            "angry": 0.5664,
+            "excited": 0.4855769230769231,
+            "frustrated": 0.5092165898617511
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.4863442039147445,
+          "sd": 0.00030893721564302087
+        },
+        "macro_f1": {
+          "mean": 0.4575782155580998,
+          "sd": 0.0029633802695551215
+        },
+        "accuracy": {
+          "mean": 0.47971781305114636,
+          "sd": 0.0016644255809679554
+        }
+      }
+    },
+    "audio": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed42",
+          "best_epoch": 11,
+          "epochs_run": 21,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_audio_stable_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5224212687883563,
+            "macro_f1": 0.48353533900552215,
+            "accuracy": 0.5198412698412699
+          },
+          "per_class_f1": {
+            "neutral": 0.45252525252525255,
+            "happy": 0.2222222222222222,
+            "sad": 0.5882352941176471,
+            "angry": 0.5906432748538012,
+            "excited": 0.5038759689922481,
+            "frustrated": 0.5437100213219617
+          }
+        },
+        "43": {
+          "run": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed43",
+          "best_epoch": 20,
+          "epochs_run": 30,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_audio_stable_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5195357015004133,
+            "macro_f1": 0.48715354480097856,
+            "accuracy": 0.5198412698412699
+          },
+          "per_class_f1": {
+            "neutral": 0.47227191413237923,
+            "happy": 0.22900763358778625,
+            "sad": 0.6339622641509434,
+            "angry": 0.5789473684210527,
+            "excited": 0.4788732394366197,
+            "frustrated": 0.5298588490770901
+          }
+        },
+        "44": {
+          "run": "results/hsen/iemocap_erc6/iemocap_audio_stable_seed44",
+          "best_epoch": 13,
+          "epochs_run": 23,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "iemocap_erc6",
+            "dataset": "IEMOCAP",
+            "profile": "iemocap_audio_stable_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/iemocap_erc6/features/audio/train"
+              },
+              "audio/validation": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/iemocap_erc6/features/audio/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.5259080707474598,
+            "macro_f1": 0.4805803205192663,
+            "accuracy": 0.5257936507936508
+          },
+          "per_class_f1": {
+            "neutral": 0.46421663442940037,
+            "happy": 0.17777777777777778,
+            "sad": 0.5843621399176955,
+            "angry": 0.6041958041958042,
+            "excited": 0.5092402464065708,
+            "frustrated": 0.5436893203883495
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.5226216803454098,
+          "sd": 0.003190908342357483
+        },
+        "macro_f1": {
+          "mean": 0.48375640144192233,
+          "sd": 0.0032921832900088175
+        },
+        "accuracy": {
+          "mean": 0.5218253968253969,
+          "sd": 0.0034366087451763315
+        }
+      }
+    }
+  },
+  "mosei_sentiment": {
+    "config": "regsel: huber regression lambda 1, balanced weights, lr 5e-5, patience 10, 40 epochs, select valence_mae; RoBERTa text from experiments/hsen_v2",
+    "audio+video+text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed42",
+          "best_epoch": 22,
+          "epochs_run": 29,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_audio_video_text_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/train"
+              },
+              "video/train": {
+                "fingerprint": "1fe7922f42ee6b0850f94fcb312aa8a59f10607166c0d0cfb7e7811a65dcda27",
+                "feature_dim": 35,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/video/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/validation"
+              },
+              "video/validation": {
+                "fingerprint": "1fe7922f42ee6b0850f94fcb312aa8a59f10607166c0d0cfb7e7811a65dcda27",
+                "feature_dim": 35,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/video/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.5446285408872261,
+            "reg_acc2_non_neutral": 0.8386648122392212,
+            "reg_f1_non_neutral": 0.8388797615970436,
+            "reg_acc2_non_negative": 0.8134687332977018,
+            "reg_f1_non_negative": 0.8191755992624378,
+            "score_mae": 0.5329099893569946,
+            "score_pearson": 0.7218779047607023
+          },
+          "per_class_f1": null
+        },
+        "43": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed43",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_audio_video_text_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/train"
+              },
+              "video/train": {
+                "fingerprint": "1fe7922f42ee6b0850f94fcb312aa8a59f10607166c0d0cfb7e7811a65dcda27",
+                "feature_dim": 35,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/video/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/validation"
+              },
+              "video/validation": {
+                "fingerprint": "1fe7922f42ee6b0850f94fcb312aa8a59f10607166c0d0cfb7e7811a65dcda27",
+                "feature_dim": 35,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/video/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.535542490646713,
+            "reg_acc2_non_neutral": 0.8518776077885952,
+            "reg_f1_non_neutral": 0.850508566015184,
+            "reg_acc2_non_negative": 0.8257616247995724,
+            "reg_f1_non_negative": 0.8293524093919977,
+            "score_mae": 0.5272289514541626,
+            "score_pearson": 0.7312516451280299
+          },
+          "per_class_f1": null
+        },
+        "44": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_audio_video_text_seed44",
+          "best_epoch": 20,
+          "epochs_run": 30,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_audio_video_text_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/train"
+              },
+              "video/train": {
+                "fingerprint": "1fe7922f42ee6b0850f94fcb312aa8a59f10607166c0d0cfb7e7811a65dcda27",
+                "feature_dim": 35,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/video/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/validation"
+              },
+              "video/validation": {
+                "fingerprint": "1fe7922f42ee6b0850f94fcb312aa8a59f10607166c0d0cfb7e7811a65dcda27",
+                "feature_dim": 35,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/video/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.5366114377338321,
+            "reg_acc2_non_neutral": 0.844923504867872,
+            "reg_f1_non_neutral": 0.845096167252441,
+            "reg_acc2_non_negative": 0.8081239978621059,
+            "reg_f1_non_negative": 0.8146313282965364,
+            "score_mae": 0.5304004549980164,
+            "score_pearson": 0.7251664527963914
+          },
+          "per_class_f1": null
+        }
+      },
+      "validation_summary": {
+        "reg_acc7": {
+          "mean": 0.5389274897559237,
+          "sd": 0.004966100076524651
+        },
+        "reg_acc2_non_neutral": {
+          "mean": 0.8451553082985628,
+          "sd": 0.006609447116079351
+        },
+        "reg_f1_non_neutral": {
+          "mean": 0.8448281649548895,
+          "sd": 0.005819032735125322
+        },
+        "reg_acc2_non_negative": {
+          "mean": 0.8157847853197934,
+          "sd": 0.009044033598073757
+        },
+        "reg_f1_non_negative": {
+          "mean": 0.8210531123169906,
+          "sd": 0.007537993672543083
+        },
+        "score_mae": {
+          "mean": 0.5301797986030579,
+          "sd": 0.002846939557986892
+        },
+        "score_pearson": {
+          "mean": 0.7260986675617078,
+          "sd": 0.004755893227882849
+        }
+      }
+    },
+    "audio+text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed42",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_audio_text_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.5446285408872261,
+            "reg_acc2_non_neutral": 0.8588317107093185,
+            "reg_f1_non_neutral": 0.8586041573564462,
+            "reg_acc2_non_negative": 0.831640833778728,
+            "reg_f1_non_negative": 0.8361866819911126,
+            "score_mae": 0.5190247893333435,
+            "score_pearson": 0.7392911934580348
+          },
+          "per_class_f1": null
+        },
+        "43": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed43",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_audio_text_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.538214858364511,
+            "reg_acc2_non_neutral": 0.8497913769123783,
+            "reg_f1_non_neutral": 0.8495844150732298,
+            "reg_acc2_non_negative": 0.8177445216461785,
+            "reg_f1_non_negative": 0.8231793995987153,
+            "score_mae": 0.5204831957817078,
+            "score_pearson": 0.7364042398302242
+          },
+          "per_class_f1": null
+        },
+        "44": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_audio_text_seed44",
+          "best_epoch": 20,
+          "epochs_run": 27,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_audio_text_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "33a127546f5b8dc08d42c96fab6d4dafed38ea1a0dba6c738295894e019e144c",
+                "feature_dim": 74,
+                "resolved_path": "<repo>/experiments/hsen/mosei_sentiment/features/audio/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.532870122928915,
+            "reg_acc2_non_neutral": 0.8525730180806675,
+            "reg_f1_non_neutral": 0.8530210233658005,
+            "reg_acc2_non_negative": 0.823623730625334,
+            "reg_f1_non_negative": 0.829318594181711,
+            "score_mae": 0.5226891040802002,
+            "score_pearson": 0.7363376953957432
+          },
+          "per_class_f1": null
+        }
+      },
+      "validation_summary": {
+        "reg_acc7": {
+          "mean": 0.5385711740602174,
+          "sd": 0.005887301493624935
+        },
+        "reg_acc2_non_neutral": {
+          "mean": 0.8537320352341214,
+          "sd": 0.0046302699015851444
+        },
+        "reg_f1_non_neutral": {
+          "mean": 0.8537365319318255,
+          "sd": 0.00455224143636429
+        },
+        "reg_acc2_non_negative": {
+          "mean": 0.8243363620167469,
+          "sd": 0.006975511117210753
+        },
+        "reg_f1_non_negative": {
+          "mean": 0.829561558590513,
+          "sd": 0.006507044074451174
+        },
+        "score_mae": {
+          "mean": 0.5207323630650839,
+          "sd": 0.0018448208293318363
+        },
+        "score_pearson": {
+          "mean": 0.7373443762280008,
+          "sd": 0.0016863214509126988
+        }
+      }
+    },
+    "text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_text_seed42",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_text_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.535542490646713,
+            "reg_acc2_non_neutral": 0.849095966620306,
+            "reg_f1_non_neutral": 0.8493949931744078,
+            "reg_acc2_non_negative": 0.8150721539283805,
+            "reg_f1_non_negative": 0.8212449769384564,
+            "score_mae": 0.5260995626449585,
+            "score_pearson": 0.7326674013536374
+          },
+          "per_class_f1": null
+        },
+        "43": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_text_seed43",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_text_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.5446285408872261,
+            "reg_acc2_non_neutral": 0.849095966620306,
+            "reg_f1_non_neutral": 0.8494593713510975,
+            "reg_acc2_non_negative": 0.8161411010154997,
+            "reg_f1_non_negative": 0.8222782429677138,
+            "score_mae": 0.5213721394538879,
+            "score_pearson": 0.738520974597412
+          },
+          "per_class_f1": null
+        },
+        "44": {
+          "run": "results/hsen/mosei_sentiment/mosei_rbp_text_seed44",
+          "best_epoch": 16,
+          "epochs_run": 26,
+          "selection_metric": "valence_mae",
+          "trainer_config": {
+            "experiment": "mosei_sentiment",
+            "dataset": "CMU-MOSEI",
+            "profile": "mosei_rbp_text_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": "valence_mae"
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 1.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "balanced",
+            "label_smoothing": 0.0,
+            "regression_loss": "huber",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen_v2",
+            "caches": {
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/train"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen_v2/mosei_sentiment/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "reg_acc7": 0.5371459112773918,
+            "reg_acc2_non_neutral": 0.8504867872044506,
+            "reg_f1_non_neutral": 0.8469946300224575,
+            "reg_acc2_non_negative": 0.8444681988241582,
+            "reg_f1_non_negative": 0.844125435556562,
+            "score_mae": 0.5295179486274719,
+            "score_pearson": 0.733511407573496
+          },
+          "per_class_f1": null
+        }
+      },
+      "validation_summary": {
+        "reg_acc7": {
+          "mean": 0.539105647603777,
+          "sd": 0.004849690927780602
+        },
+        "reg_acc2_non_neutral": {
+          "mean": 0.8495595734816875,
+          "sd": 0.0008029906386503783
+        },
+        "reg_f1_non_neutral": {
+          "mean": 0.8486163315159876,
+          "sd": 0.0014048035229158842
+        },
+        "reg_acc2_non_negative": {
+          "mean": 0.8252271512560129,
+          "sd": 0.01667180540938776
+        },
+        "reg_f1_non_negative": {
+          "mean": 0.8292162184875774,
+          "sd": 0.012922092511639947
+        },
+        "score_mae": {
+          "mean": 0.5256632169087728,
+          "sd": 0.004090397288067118
+        },
+        "score_pearson": {
+          "mean": 0.7348999278415151,
+          "sd": 0.003164185729549276
+        }
+      }
+    }
+  },
+  "meld_emotion7": {
+    "config": "noweights: lr 5e-5, patience 10, 40 epochs, no class weights, select weighted_f1",
+    "text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/meld_emotion7/meld_t_noweights_seed42",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_t_noweights_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5765841651803324,
+            "macro_f1": 0.40809628921509356,
+            "accuracy": 0.6014427412082958
+          },
+          "per_class_f1": {
+            "neutral": 0.7426400759734093,
+            "happy": 0.5787781350482315,
+            "surprise": 0.6031746031746031,
+            "angry": 0.4028268551236749,
+            "sad": 0.33707865168539325,
+            "disgust": 0.06451612903225806,
+            "fear": 0.1276595744680851
+          }
+        },
+        "43": {
+          "run": "results/hsen/meld_emotion7/meld_t_noweights_seed43",
+          "best_epoch": 18,
+          "epochs_run": 28,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_t_noweights_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5843995724372555,
+            "macro_f1": 0.4280947511200042,
+            "accuracy": 0.6086564472497745
+          },
+          "per_class_f1": {
+            "neutral": 0.7464920486435921,
+            "happy": 0.567741935483871,
+            "surprise": 0.6326530612244898,
+            "angry": 0.42033898305084744,
+            "sad": 0.3151515151515151,
+            "disgust": 0.11428571428571428,
+            "fear": 0.2
+          }
+        },
+        "44": {
+          "run": "results/hsen/meld_emotion7/meld_t_noweights_seed44",
+          "best_epoch": 14,
+          "epochs_run": 24,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_t_noweights_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5818967357554774,
+            "macro_f1": 0.42214837956416246,
+            "accuracy": 0.6068530207394048
+          },
+          "per_class_f1": {
+            "neutral": 0.7502374169040835,
+            "happy": 0.5825242718446602,
+            "surprise": 0.617737003058104,
+            "angry": 0.39705882352941174,
+            "sad": 0.31137724550898205,
+            "disgust": 0.11428571428571428,
+            "fear": 0.18181818181818182
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.5809601577910217,
+          "sd": 0.003990993781067496
+        },
+        "macro_f1": {
+          "mean": 0.41944647329975343,
+          "sd": 0.010269364281043906
+        },
+        "accuracy": {
+          "mean": 0.6056507363991583,
+          "sd": 0.0037541316491724363
+        }
+      }
+    },
+    "audio": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/meld_emotion7/meld_a_noweights_seed42",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_a_noweights_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.45084668108354026,
+            "macro_f1": 0.28957597733540874,
+            "accuracy": 0.4905320108205591
+          },
+          "per_class_f1": {
+            "neutral": 0.6504770164787511,
+            "happy": 0.2730627306273063,
+            "surprise": 0.38202247191011235,
+            "angry": 0.375,
+            "sad": 0.2988505747126437,
+            "disgust": 0.0,
+            "fear": 0.047619047619047616
+          }
+        },
+        "43": {
+          "run": "results/hsen/meld_emotion7/meld_a_noweights_seed43",
+          "best_epoch": 20,
+          "epochs_run": 30,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_a_noweights_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.45274004851385924,
+            "macro_f1": 0.3010844200342394,
+            "accuracy": 0.4896302975653742
+          },
+          "per_class_f1": {
+            "neutral": 0.6469565217391304,
+            "happy": 0.2556390977443609,
+            "surprise": 0.39436619718309857,
+            "angry": 0.3787878787878788,
+            "sad": 0.30939226519337015,
+            "disgust": 0.0,
+            "fear": 0.12244897959183673
+          }
+        },
+        "44": {
+          "run": "results/hsen/meld_emotion7/meld_a_noweights_seed44",
+          "best_epoch": 14,
+          "epochs_run": 24,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_a_noweights_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.4544360968017342,
+            "macro_f1": 0.30097331958227896,
+            "accuracy": 0.49413886384129846
+          },
+          "per_class_f1": {
+            "neutral": 0.6569965870307167,
+            "happy": 0.2605633802816901,
+            "surprise": 0.3843137254901961,
+            "angry": 0.3614457831325301,
+            "sad": 0.31016042780748665,
+            "disgust": 0.0,
+            "fear": 0.13333333333333333
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.4526742754663779,
+          "sd": 0.001795611558727459
+        },
+        "macro_f1": {
+          "mean": 0.2972112389839757,
+          "sd": 0.006612563886962801
+        },
+        "accuracy": {
+          "mean": 0.4914337240757439,
+          "sd": 0.0023857090271096415
+        }
+      }
+    },
+    "video": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/meld_emotion7/meld_video_noweights_seed42",
+          "best_epoch": 4,
+          "epochs_run": 14,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_video_noweights_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "video/train": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/train"
+              },
+              "video/validation": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.36042940555349595,
+            "macro_f1": 0.1972932176389262,
+            "accuracy": 0.4436429215509468
+          },
+          "per_class_f1": {
+            "neutral": 0.5908396946564886,
+            "happy": 0.3365695792880259,
+            "surprise": 0.037037037037037035,
+            "angry": 0.3657587548638132,
+            "sad": 0.05084745762711865,
+            "disgust": 0.0,
+            "fear": 0.0
+          }
+        },
+        "43": {
+          "run": "results/hsen/meld_emotion7/meld_video_noweights_seed43",
+          "best_epoch": 9,
+          "epochs_run": 19,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_video_noweights_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "video/train": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/train"
+              },
+              "video/validation": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.3731684961967773,
+            "macro_f1": 0.20956028850409353,
+            "accuracy": 0.44274120829576197
+          },
+          "per_class_f1": {
+            "neutral": 0.6060606060606061,
+            "happy": 0.25101214574898784,
+            "surprise": 0.14218009478672985,
+            "angry": 0.3533834586466165,
+            "sad": 0.11428571428571428,
+            "disgust": 0.0,
+            "fear": 0.0
+          }
+        },
+        "44": {
+          "run": "results/hsen/meld_emotion7/meld_video_noweights_seed44",
+          "best_epoch": 8,
+          "epochs_run": 18,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_video_noweights_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "video/train": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/train"
+              },
+              "video/validation": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.3648651381920187,
+            "macro_f1": 0.21045491634393415,
+            "accuracy": 0.4418394950405771
+          },
+          "per_class_f1": {
+            "neutral": 0.5948012232415902,
+            "happy": 0.2713178294573643,
+            "surprise": 0.12871287128712872,
+            "angry": 0.37777777777777777,
+            "sad": 0.017241379310344827,
+            "disgust": 0.08333333333333333,
+            "fear": 0.0
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.36615434664743063,
+          "sd": 0.006466656897931394
+        },
+        "macro_f1": {
+          "mean": 0.20576947416231797,
+          "sd": 0.007354269727900277
+        },
+        "accuracy": {
+          "mean": 0.44274120829576197,
+          "sd": 0.0009017132551848439
+        }
+      }
+    },
+    "audio+text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/meld_emotion7/meld_at_noweights_seed42",
+          "best_epoch": 19,
+          "epochs_run": 29,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_at_noweights_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5885698554594969,
+            "macro_f1": 0.4354829763273313,
+            "accuracy": 0.6104598737601443
+          },
+          "per_class_f1": {
+            "neutral": 0.7473982970671712,
+            "happy": 0.5523809523809524,
+            "surprise": 0.5906040268456376,
+            "angry": 0.4468864468864469,
+            "sad": 0.4,
+            "disgust": 0.13333333333333333,
+            "fear": 0.17777777777777778
+          }
+        },
+        "43": {
+          "run": "results/hsen/meld_emotion7/meld_at_noweights_seed43",
+          "best_epoch": 15,
+          "epochs_run": 25,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_at_noweights_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5875103750759989,
+            "macro_f1": 0.4319616228907478,
+            "accuracy": 0.6167718665464382
+          },
+          "per_class_f1": {
+            "neutral": 0.7560321715817694,
+            "happy": 0.5605095541401274,
+            "surprise": 0.5833333333333334,
+            "angry": 0.4253731343283582,
+            "sad": 0.3764705882352941,
+            "disgust": 0.13333333333333333,
+            "fear": 0.18867924528301888
+          }
+        },
+        "44": {
+          "run": "results/hsen/meld_emotion7/meld_at_noweights_seed44",
+          "best_epoch": 6,
+          "epochs_run": 16,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_at_noweights_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5912702632327537,
+            "macro_f1": 0.42657217076958714,
+            "accuracy": 0.6194770063119928
+          },
+          "per_class_f1": {
+            "neutral": 0.7625231910946196,
+            "happy": 0.5372168284789643,
+            "surprise": 0.6045016077170418,
+            "angry": 0.4338235294117647,
+            "sad": 0.3977272727272727,
+            "disgust": 0.08,
+            "fear": 0.1702127659574468
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.5891168312560832,
+          "sd": 0.001938704884546525
+        },
+        "macro_f1": {
+          "mean": 0.4313389233292221,
+          "sd": 0.0044879204516038666
+        },
+        "accuracy": {
+          "mean": 0.6155695822061917,
+          "sd": 0.00462723303827488
+        }
+      }
+    },
+    "video+text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/meld_emotion7/meld_video_text_noweights_seed42",
+          "best_epoch": 10,
+          "epochs_run": 20,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_video_text_noweights_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5775655764232962,
+            "macro_f1": 0.4060757244647041,
+            "accuracy": 0.5942290351668169
+          },
+          "per_class_f1": {
+            "neutral": 0.7377866400797607,
+            "happy": 0.5663716814159292,
+            "surprise": 0.5391849529780565,
+            "angry": 0.48226950354609927,
+            "sad": 0.38095238095238093,
+            "disgust": 0.05263157894736842,
+            "fear": 0.08333333333333333
+          }
+        },
+        "43": {
+          "run": "results/hsen/meld_emotion7/meld_video_text_noweights_seed43",
+          "best_epoch": 6,
+          "epochs_run": 16,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_video_text_noweights_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "note": "run predates provenance recording; this dataset has a single feature root"
+          },
+          "validation": {
+            "weighted_f1": 0.5690555304288545,
+            "macro_f1": 0.4037902683399063,
+            "accuracy": 0.5734896302975654
+          },
+          "per_class_f1": {
+            "neutral": 0.7215601300108342,
+            "happy": 0.547945205479452,
+            "surprise": 0.5785714285714286,
+            "angry": 0.44837758112094395,
+            "sad": 0.36681222707423583,
+            "disgust": 0.0,
+            "fear": 0.16326530612244897
+          }
+        },
+        "44": {
+          "run": "results/hsen/meld_emotion7/meld_video_text_noweights_seed44",
+          "best_epoch": 6,
+          "epochs_run": 16,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_video_text_noweights_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "video/train": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/train"
+              },
+              "video/validation": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.5818731859449897,
+            "macro_f1": 0.3968225752811607,
+            "accuracy": 0.6086564472497745
+          },
+          "per_class_f1": {
+            "neutral": 0.7459252157238735,
+            "happy": 0.5802469135802469,
+            "surprise": 0.570446735395189,
+            "angry": 0.48148148148148145,
+            "sad": 0.3508771929824561,
+            "disgust": 0.0,
+            "fear": 0.04878048780487805
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.5761647642657135,
+          "sd": 0.0065226359133560155
+        },
+        "macro_f1": {
+          "mean": 0.402229522695257,
+          "sd": 0.00481997278816966
+        },
+        "accuracy": {
+          "mean": 0.5921250375713856,
+          "sd": 0.01767756651942601
+        }
+      }
+    },
+    "audio+video+text": {
+      "seeds": {
+        "42": {
+          "run": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed42",
+          "best_epoch": 10,
+          "epochs_run": 20,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_audio_video_text_noweights_seed42",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 42,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/audio/train"
+              },
+              "video/train": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/audio/validation"
+              },
+              "video/validation": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.5779910425163525,
+            "macro_f1": 0.4270073910228202,
+            "accuracy": 0.5834084761045988
+          },
+          "per_class_f1": {
+            "neutral": 0.7327586206896551,
+            "happy": 0.563953488372093,
+            "surprise": 0.5485714285714286,
+            "angry": 0.44525547445255476,
+            "sad": 0.4052863436123348,
+            "disgust": 0.13636363636363635,
+            "fear": 0.1568627450980392
+          }
+        },
+        "43": {
+          "run": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed43",
+          "best_epoch": 7,
+          "epochs_run": 17,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_audio_video_text_noweights_seed43",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 43,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/audio/train"
+              },
+              "video/train": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/audio/validation"
+              },
+              "video/validation": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.5751538204189733,
+            "macro_f1": 0.3988156633634752,
+            "accuracy": 0.6104598737601443
+          },
+          "per_class_f1": {
+            "neutral": 0.7419354838709677,
+            "happy": 0.5846153846153846,
+            "surprise": 0.5874125874125874,
+            "angry": 0.4528301886792453,
+            "sad": 0.273972602739726,
+            "disgust": 0.0,
+            "fear": 0.1509433962264151
+          }
+        },
+        "44": {
+          "run": "results/hsen/meld_emotion7/meld_audio_video_text_noweights_seed44",
+          "best_epoch": 6,
+          "epochs_run": 16,
+          "selection_metric": "weighted_f1",
+          "trainer_config": {
+            "experiment": "meld_emotion7",
+            "dataset": "MELD",
+            "profile": "meld_audio_video_text_noweights_seed44",
+            "output_root": "results/hsen",
+            "device": "cuda",
+            "amp": true,
+            "num_workers": 4,
+            "data_fraction": 1.0,
+            "batch_size": 64,
+            "eval_batch_size": 128,
+            "epochs": 40,
+            "learning_rate": 5e-05,
+            "weight_decay": 1e-05,
+            "optimizer": "adamw",
+            "scheduler": "cosine_warmup",
+            "warmup_ratio": 0.1,
+            "gradient_clip": 1.0,
+            "patience": 10,
+            "min_epochs": 3,
+            "seed": 44,
+            "subset_seed": null,
+            "log_every": 50,
+            "modality_dropout": 0.0,
+            "resume": false,
+            "force_lock": false,
+            "evaluate_test": false,
+            "max_train_batches": null,
+            "max_eval_batches": null,
+            "select_metric": null
+          },
+          "loss_config": {
+            "lambda_cls": 1.0,
+            "lambda_valence": 0.0,
+            "lambda_arousal": 0.0,
+            "focal_gamma": 2.0,
+            "class_weights": "none",
+            "label_smoothing": 0.0,
+            "regression_loss": "mse",
+            "huber_delta": 1.0,
+            "classification_loss": "focal",
+            "lambda_kl": 1.0,
+            "kl_anneal_epochs": 10,
+            "lambda_modality": 0.0
+          },
+          "features": {
+            "feature_root": "experiments/hsen",
+            "caches": {
+              "audio/train": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/audio/train"
+              },
+              "video/train": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/train"
+              },
+              "text/train": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/train"
+              },
+              "audio/validation": {
+                "fingerprint": "77f444fabc109d3a72c23f4ad574ead00efba474376aa1b71ad475bff01f49a8",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/audio/validation"
+              },
+              "video/validation": {
+                "fingerprint": "9156a964a72f4fb9d7a1163a922c8a3b77619760f086303db89c4921c1f184fe",
+                "feature_dim": 1280,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/video/validation"
+              },
+              "text/validation": {
+                "fingerprint": "36a9170f9ac04b5c6c59fca1b8f0d3499e213db781b7aca52b640ba68cfc51da",
+                "feature_dim": 768,
+                "resolved_path": "<repo>/experiments/hsen/meld_emotion7/features/text/validation"
+              }
+            }
+          },
+          "validation": {
+            "weighted_f1": 0.5913858286336852,
+            "macro_f1": 0.41299820928662856,
+            "accuracy": 0.6176735798016231
+          },
+          "per_class_f1": {
+            "neutral": 0.7467652495378928,
+            "happy": 0.581081081081081,
+            "surprise": 0.6013986013986014,
+            "angry": 0.46099290780141844,
+            "sad": 0.41379310344827586,
+            "disgust": 0.0,
+            "fear": 0.08695652173913043
+          }
+        }
+      },
+      "validation_summary": {
+        "weighted_f1": {
+          "mean": 0.5815102305230037,
+          "sd": 0.00866937343988804
+        },
+        "macro_f1": {
+          "mean": 0.41294042122430796,
+          "sd": 0.014095952670883222
+        },
+        "accuracy": {
+          "mean": 0.6038473098887888,
+          "sd": 0.018064297206271958
+        }
+      }
+    }
+  }
+}
