@@ -104,3 +104,5 @@ Thumbs.db
 !src/**
 src/**/__pycache__/
 src/**/*.py[cod]
+# aggregate results behind the revised paper (no per-sample data, no transcripts)
+!results/revision2/*.csv
