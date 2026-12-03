@@ -1,7 +1,8 @@
 # Review-round experiments (second locked evaluation)
 
 `AHSEF_revision_kaggle.ipynb` runs the experiments added in the review round on Kaggle (GPU T4 x2), one stage per
-session: `inventory` → `prepare` → `train` → `fit` → `lock` → `test` → `report`, plus the exploratory `asr` stage.
+session: `inventory` → `prepare` → `train` → `fit` → `lock` → `test` → `report`, plus the exploratory `asr` stage and `pvalues`, which recomputes the bootstrap and Holm-adjusted
+p-values for H1–H4 from the frozen routers and test exports (`results/revision2/test2_pvalues.csv`).
 Set `STAGE` in the first cell; each session's output is attached as input to the next. `revision_lib.py` is the
 library the notebook writes at run time, kept here so its SHA-256 can be checked against `FREEZE2.json`.
 
