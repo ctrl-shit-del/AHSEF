@@ -76,6 +76,15 @@ def build_encoder(modality: str, args: argparse.Namespace):
             max_seconds=args.max_seconds, device=args.device,
             num_threads=args.num_threads,
         )
+    if modality == "video" and args.video_model == "hsemotion_enet_b0_8_va_mtl":
+        from src.hsen.features.video_hsemotion import HSEmotionVideoEncoder
+        if not (args.video_model_path and args.face_detector_path):
+            raise SystemExit("--video-model-path and --face-detector-path are required "
+                             "for the HSEmotion encoder")
+        return HSEmotionVideoEncoder(
+            model_path=args.video_model_path, detector_path=args.face_detector_path,
+            max_frames=args.max_frames, num_threads=args.num_threads,
+        )
     if modality == "video":
         from src.hsen.features.video_face import FaceVideoEncoder
 
@@ -132,7 +141,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--audio-model", default="emotion2vec/emotion2vec_base")
     parser.add_argument("--audio-model-dir", default=None)
     parser.add_argument("--max-seconds", type=float, default=10.0)
-    parser.add_argument("--video-model", default="mobilenet_v3_small")
+    parser.add_argument("--video-model", default="mobilenet_v3_small",
+                        help="mobilenet_v3_small | mobilenet_v3_large | efficientnet_b0 "
+                             "(ImageNet, Haar) or hsemotion_enet_b0_8_va_mtl "
+                             "(AffectNet expressions, YuNet; needs the two paths below)")
+    parser.add_argument("--video-model-path", default=None,
+                        help="HSEmotion ONNX file (enet_b0_8_va_mtl.onnx)")
+    parser.add_argument("--face-detector-path", default=None,
+                        help="YuNet ONNX file (face_detection_yunet_2023mar.onnx)")
     parser.add_argument("--max-frames", type=int, default=16)
 
     parser.add_argument("--verify-only", action="store_true",

@@ -129,7 +129,8 @@ def check_no_cross_split_ids(frames: dict[str, pd.DataFrame]) -> Check:
 
 
 def check_speaker_independence(
-    frames: dict[str, pd.DataFrame], column: str = "speaker_id", required: bool = True
+    frames: dict[str, pd.DataFrame], column: str = "speaker_id", required: bool = True,
+    overlap_declared: bool = False,
 ) -> Check:
     """No speaker may appear in more than one split.
 
@@ -165,6 +166,20 @@ def check_speaker_independence(
         shared = sets[left] & sets[right]
         if shared:
             overlaps[f"{left}|{right}"] = sorted(shared)
+    if overlaps and overlap_declared:
+        # The corpus's official partition shares speakers (MELD: the Friends
+        # cast is in every split). That is the published protocol, so it passes
+        # -- but as a declared exception carrying the full overlap as evidence,
+        # never as "no speaker appears twice".
+        return Check(
+            name="speaker_independence",
+            passed=True,
+            detail=f"DECLARED EXCEPTION: speaker overlap between {sorted(overlaps)} is "
+                   f"part of the official split protocol; results are not "
+                   f"speaker-independent",
+            evidence={"verifiable": True, "declared_overlap": True, "overlaps": overlaps,
+                      "speakers_per_split": {k: sorted(v) for k, v in sets.items()}},
+        )
     return Check(
         name="speaker_independence",
         passed=not overlaps,
@@ -331,13 +346,15 @@ def audit_manifests(
     speaker_check_required: bool = True,
     modalities: dict[str, str] | None = None,
     cache_root: Path | None = None,
+    speaker_overlap_declared: bool = False,
 ) -> AuditReport:
     """Run every check over a manifest set and collect the verdicts."""
     modalities = modalities or {"audio": "audio_path", "text": "text", "video": "video_path"}
     checks = [
         check_no_duplicate_ids(frames),
         check_no_cross_split_ids(frames),
-        check_speaker_independence(frames, speaker_column, speaker_check_required),
+        check_speaker_independence(frames, speaker_column, speaker_check_required,
+                                   overlap_declared=speaker_overlap_declared),
         check_no_unlabelled_rows(frames),
         check_every_class_present(frames, class_names),
         check_modality_payloads(frames, modalities),

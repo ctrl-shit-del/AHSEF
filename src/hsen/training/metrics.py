@@ -39,7 +39,7 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-from src.hsen.evidential import alpha_from_logits, uncertainty_decomposition
+from src.hsen.evidential import alpha_from_logits, dirichlet_mean, uncertainty_decomposition
 from src.hsen.labels.base import MISSING_CLASS_ID
 
 
@@ -170,7 +170,7 @@ def regression_metrics(prediction, target, prefix: str = "") -> dict:
         f"{prefix}mae": float(np.abs(prediction - target).mean()),
         f"{prefix}rmse": float(np.sqrt(((prediction - target) ** 2).mean())),
         f"{prefix}pearson": correlation,
-        f"{prefix}support": int(valid.size),
+        f"{prefix}support": int(valid.sum()),
     }
 
 
@@ -195,7 +195,14 @@ def sentiment_metrics(logits, class_ids, valence_prediction=None, valence_target
     predicted_bucket = logits[valid].argmax(axis=-1)
     true_bucket = class_ids[valid]
     predicted_score = predicted_bucket.astype(np.float64) - 3.0
+    # The binary truth must come from the continuous annotation, not the
+    # rounded bucket: bucket - 3 puts a clip scored -0.4 on the non-negative
+    # side and drops every |score| <= 0.5 from the non-neutral split, which
+    # is not the convention the published Acc2 numbers use.
     true_score = true_bucket.astype(np.float64) - 3.0
+    if valence_target is not None:
+        continuous = _to_numpy(valence_target).astype(np.float64).ravel()[valid] * 3.0
+        true_score = np.where(np.isfinite(continuous), continuous, true_score)
 
     metrics = {"acc7": float(accuracy_score(true_bucket, predicted_bucket))}
 
@@ -220,6 +227,36 @@ def sentiment_metrics(logits, class_ids, valence_prediction=None, valence_target
             prefix="score_",
         )
         metrics.update(scaled)
+        metrics.update(score_sentiment_metrics(valence_prediction, valence_target))
+    return metrics
+
+
+def score_sentiment_metrics(valence_prediction, valence_target) -> dict:
+    """Acc7 / Acc2 / F1 from the regression head's continuous score.
+
+    This is the convention the published MOSEI numbers use: the model emits a
+    score in [-3, 3], Acc7 rounds both sides after clipping, and Acc2 thresholds
+    both sides at zero. Only meaningful when the head was trained
+    (``lambda_valence > 0``); with an untrained head these are noise.
+    """
+    predicted = _to_numpy(valence_prediction).astype(np.float64).ravel() * 3.0
+    truth = _to_numpy(valence_target).astype(np.float64).ravel() * 3.0
+    valid = np.isfinite(predicted) & np.isfinite(truth)
+    if not valid.any():
+        return {}
+    predicted, truth = predicted[valid], truth[valid]
+
+    metrics = {"reg_acc7": float(np.mean(
+        np.rint(np.clip(predicted, -3, 3)) == np.rint(np.clip(truth, -3, 3))
+    ))}
+    non_neutral = truth != 0
+    if non_neutral.any():
+        t, p = truth[non_neutral] > 0, predicted[non_neutral] > 0
+        metrics["reg_acc2_non_neutral"] = float(accuracy_score(t, p))
+        metrics["reg_f1_non_neutral"] = float(f1_score(t, p, average="weighted", zero_division=0))
+    t, p = truth >= 0, predicted >= 0
+    metrics["reg_acc2_non_negative"] = float(accuracy_score(t, p))
+    metrics["reg_f1_non_negative"] = float(f1_score(t, p, average="weighted", zero_division=0))
     return metrics
 
 
@@ -317,10 +354,18 @@ def evidential_metrics(logits, targets, bins: int = 15, prefix: str = "") -> dic
     alpha = alpha_from_logits(logits_tensor.double())
     pieces = uncertainty_decomposition(alpha)
     softmax_confidence = torch.softmax(logits_tensor.double(), dim=-1).max(dim=-1).values
+    # The evidential head is trained through alpha = softplus(f) + 1, never
+    # through softmax(f), so softmax(f) is not a probability this model was
+    # taught to calibrate -- comparing against it alone flatters every
+    # Dirichlet measure. max(alpha / S) is this head's own expected-probability
+    # confidence and is the fair within-model incumbent.
+    dirichlet_confidence = dirichlet_mean(alpha).max(dim=-1).values
 
     report = {"accuracy_check": float(correct.mean()), "n": int(correct.size)}
     report |= confidence_report(
         1.0 - softmax_confidence.numpy(), correct, "softmax", bins)
+    report |= confidence_report(
+        1.0 - dirichlet_confidence.numpy(), correct, "dirichlet_maxprob", bins)
     report |= confidence_report(
         pieces["dirichlet_entropy"].numpy(), correct, "entropy", bins)
     report |= confidence_report(pieces["vacuity"].numpy(), correct, "vacuity", bins)

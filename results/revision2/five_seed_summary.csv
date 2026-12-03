@@ -1,0 +1,12 @@
+dataset,anchor,target,informative,advantage,seeds,positive
+cremad,audio,audio+video,True,3.142898423817866,5,4
+cremad,video,audio+video,True,3.257661996497368,5,5
+iemocap,audio,audio+text,True,1.049815043156594,5,5
+iemocap,text,audio+text,True,1.770012330456222,5,5
+meld,audio+text,audio+video+text,False,0.294478927203066,5,3
+meld,text,audio+text,True,0.628785440613022,5,5
+meld,text,audio+video+text,True,0.8111954022988439,5,5
+meld,text,video+text,False,0.335287356321838,5,3
+mosei,audio+text,audio+video+text,False,-0.059554210236652014,5,2
+mosei,text,audio+text,False,-0.07284259768849378,5,0
+mosei,text,video+text,False,-0.18202806824436402,5,1

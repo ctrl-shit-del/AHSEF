@@ -27,6 +27,15 @@ class CREMADAdapter(BaseAdapter):
                 f"Missing AudioWAV directory:\n{audio_dir}"
             )
 
+        # Video is the FLV beside each WAV, offered only when the face scan
+        # (ahsef_data/tools/cremad_face_scan.py, the extractor's own decoding
+        # and detector) found it readable with at least one face.
+        import json
+        scan_path = self.dataset_dir / "VideoFlash_faces.json"
+        face_scan = json.loads(scan_path.read_text()) if scan_path.exists() else {}
+        if not face_scan:
+            self.logger.warning(f"No face scan at {scan_path}; CREMA-D video unavailable")
+
         for wav_file in sorted(audio_dir.glob("*.wav")):
 
             parts = wav_file.stem.split("_")
@@ -40,6 +49,10 @@ class CREMADAdapter(BaseAdapter):
                 emotion_code,
                 "unknown",
             )
+            video_file = self.dataset_dir / "VideoFlash" / f"{wav_file.stem}.flv"
+            scan = face_scan.get(wav_file.stem)
+            video_ok = (video_file.exists() and scan is not None
+                        and scan.get("readable") and scan.get("faces", 0) >= 1)
 
             sample = EmotionRecord(
 
@@ -51,7 +64,7 @@ class CREMADAdapter(BaseAdapter):
 
                 split=None,
 
-                modalities=["audio"],
+                modalities=["audio", "video"] if video_ok else ["audio"],
 
                 raw_emotion=emotion_code,
 
@@ -68,7 +81,7 @@ class CREMADAdapter(BaseAdapter):
 
                 audio_path=self.relative_path(wav_file),
 
-                video_path=None,
+                video_path=self.relative_path(video_file) if video_ok else None,
 
                 image_path=None,
 

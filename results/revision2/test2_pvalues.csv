@@ -1,0 +1,5 @@
+hypothesis,test,units,diff,lo,hi,resamples_le_0,resamples_ge_0,p_bootstrap,max_deviation_from_locked,p_holm,alpha,significant_holm,lower_bound_rule
+H1,one-sided,12,0.321097,-0.068002,0.722662,56,944,0.056943,0.000000,0.170829,0.025,False,False
+H2,one-sided,12,2.519370,1.826062,3.161308,0,1000,0.000999,0.000000,0.003996,0.025,True,True
+H3,two-sided,12,-0.503514,-1.476053,0.419566,864,136,0.273726,0.000000,0.547453,0.050,False,False
+H4,two-sided,6,-0.437828,-1.499377,0.631101,795,208,0.417582,0.244684,0.547453,0.050,False,False

@@ -279,7 +279,7 @@ def evaluate_checkpoint(run_dir: Path, split: str = "test",
     """
     import torch
 
-    from src.hsen.experiment import build_experiment
+    from src.hsen.experiment import build_experiment, run_feature_root
     from src.hsen.models.hsen import HSENConfig
     from src.hsen.training.hsen_trainer import HSENTrainer, TrainerConfig
     from src.hsen.training.losses import LossConfig
@@ -305,6 +305,8 @@ def evaluate_checkpoint(run_dir: Path, split: str = "test",
         seed=trainer_config.seed,
         fusion=model_config.fusion,
         include_test=split == "test",
+        feature_root=run_feature_root(summary),
+        standardize=tuple(summary["trainer_config"].get("standardize") or ()),
     )
     trainer = HSENTrainer(
         config=trainer_config,

@@ -1,0 +1,16 @@
+dataset,anchor,target,router,never,always,accuracy,advantage
+iemocap,text,audio+text,gain_logistic,44.79,57.27,50.86,2.95
+iemocap,text,audio+text,oracle,44.79,57.27,62.48,14.57
+iemocap,text,audio+text,uncertainty_maxprob,44.79,57.27,50.59,2.67
+meld,audio+text,audio+video+text,gain_logistic,55.75,55.25,56.17,0.54
+meld,audio+text,audio+video+text,oracle,55.75,55.25,60.11,4.49
+meld,audio+text,audio+video+text,uncertainty_maxprob,55.75,55.25,55.75,0.12
+meld,text,audio+text,gain_logistic,54.08,55.75,55.25,0.75
+meld,text,audio+text,oracle,54.08,55.75,58.51,4.01
+meld,text,audio+text,uncertainty_maxprob,54.08,55.75,54.81,0.31
+meld,text,audio+video+text,gain_logistic,54.08,55.17,55.23,0.86
+meld,text,audio+video+text,oracle,54.08,55.17,60.34,5.98
+meld,text,audio+video+text,uncertainty_maxprob,54.08,55.17,54.81,0.44
+meld,text,video+text,gain_logistic,54.08,53.52,54.60,0.66
+meld,text,video+text,oracle,54.08,53.52,59.16,5.22
+meld,text,video+text,uncertainty_maxprob,54.08,53.52,54.04,0.10

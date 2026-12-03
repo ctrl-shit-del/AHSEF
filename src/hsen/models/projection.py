@@ -108,7 +108,12 @@ class ModalityProjection(nn.Module):
         if mask is not None:
             features = features * mask.unsqueeze(-1).to(features.dtype)
 
-        projected = self.conv(self.norm(features).transpose(1, 2)).transpose(1, 2)
+        normed = self.norm(features)
+        if mask is not None:
+            # LayerNorm maps a zeroed pad frame to its bias, so mask again
+            # before the conv or that bias leaks into the last real frame.
+            normed = normed * mask.unsqueeze(-1).to(normed.dtype)
+        projected = self.conv(normed.transpose(1, 2)).transpose(1, 2)
         projected = self.positional(projected)
         if mask is not None:
             projected = projected * mask.unsqueeze(-1).to(projected.dtype)

@@ -39,6 +39,10 @@ DATASET_ALIASES: dict[str, str] = {
     "mosei": "mosei_sentiment",
     "mosei_sentiment": "mosei_sentiment",
     "mosei_emotion6": "mosei_emotion6",
+    "meld": "meld_emotion7",
+    "meld_emotion7": "meld_emotion7",
+    "cremad": "cremad_emotion6",
+    "cremad_emotion6": "cremad_emotion6",
 }
 
 MODALITY_SETS: dict[str, tuple[str, ...]] = {
@@ -92,6 +96,9 @@ def build_parser(profile: Profile, description: str) -> argparse.ArgumentParser:
     data.add_argument("--modalities", default="audio+text", choices=sorted(MODALITY_SETS),
                       help="Which modality branches to build (section 12 ablations). "
                            "Video is deferred; 'all' requires a video cache.")
+    data.add_argument("--standardize", default=None,
+                      help="Comma-separated modalities to z-score per dimension with "
+                           "training-split statistics, e.g. 'audio' for MOSEI COVAREP.")
     data.add_argument("--feature_dir", "--feature-dir", dest="feature_dir", default=None,
                       help="Root of the feature caches.")
 
@@ -112,6 +119,12 @@ def build_parser(profile: Profile, description: str) -> argparse.ArgumentParser:
     schedule.add_argument("--gradient_clip", "--gradient-clip", dest="gradient_clip",
                           type=float, default=1.0)
     schedule.add_argument("--patience", type=int, default=5)
+    schedule.add_argument("--select_metric", "--select-metric", dest="select_metric",
+                          default=None,
+                          help="Validation metric for best.pt and early stopping "
+                               "(default: the protocol's primary metric). *_mae and "
+                               "*_rmse are minimised, e.g. valence_mae for MOSEI "
+                               "regression.")
     schedule.add_argument("--min_epochs", "--min-epochs", dest="min_epochs",
                           type=int, default=3)
     schedule.add_argument("--seed", type=int, default=42)
@@ -254,6 +267,9 @@ def configs_from_args(
         evaluate_test=args.evaluate_test,
         max_train_batches=args.max_train_batches,
         max_eval_batches=args.max_eval_batches,
+        select_metric=args.select_metric,
+        standardize=tuple(args.standardize.split(",")) if args.standardize else (),
+        feature_dir=args.feature_dir,
     )
     loss = LossConfig(
         lambda_cls=args.lambda_cls,

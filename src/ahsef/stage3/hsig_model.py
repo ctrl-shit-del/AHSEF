@@ -165,6 +165,13 @@ def targets_from_oracle(oracle: pd.DataFrame, split: str) -> GainTargets:
     for column in ("sample_id", "text_correct", "fused_correct"):
         if column not in oracle.columns:
             raise ValueError(f"The oracle table is missing {column!r}")
+    # A missing correctness value cast to bool reads as True -- a fake fix or a
+    # fake "both correct". Refuse instead.
+    for column in ("text_correct", "fused_correct"):
+        if oracle[column].isna().any():
+            raise ValueError(f"{int(oracle[column].isna().sum())} rows have no {column!r}")
+    if oracle["sample_id"].duplicated().any():
+        raise ValueError("The oracle table has duplicate sample ids")
     return GainTargets(
         sample_ids=oracle["sample_id"].astype(str).tolist(),
         text_correct=oracle["text_correct"].to_numpy(dtype=bool),
@@ -498,30 +505,48 @@ def uncertainty_only_gain(
 # Out-of-fold evaluation
 # ============================================================
 
-def _folds(stratify: np.ndarray, folds: int, seed: int):
-    from sklearn.model_selection import StratifiedKFold
+def source_groups(sample_ids) -> np.ndarray:
+    """The recording each sample was cut from: its id minus the segment suffix.
+
+    ``CMU-MOSEI_<video>_<segment>`` -> ``CMU-MOSEI_<video>``, and likewise an
+    IEMOCAP utterance -> its dialogue. Segments of one recording share speaker,
+    channel and topic, so splitting them across folds lets an estimator be
+    scored on recordings it was fitted on.
+    """
+    return np.asarray([str(sample_id).rsplit("_", 1)[0] for sample_id in sample_ids])
+
+
+def _folds(stratify: np.ndarray, folds: int, seed: int, groups=None):
+    """Stratified folds that never split a source recording across train/test."""
+    from sklearn.model_selection import StratifiedGroupKFold
 
     counts = np.bincount(stratify.astype(int))
     usable = int(min(folds, counts[counts > 0].min()))
+    if groups is not None:
+        usable = int(min(usable, len(np.unique(groups))))
     if usable < 2:
         raise HSIGNotFittedError(
             f"The rarest stratum has {counts[counts > 0].min()} member(s); "
             f"out-of-fold evaluation needs at least 2. The pool is too small to "
             f"report an honest quality number for this target."
         )
-    return StratifiedKFold(n_splits=usable, shuffle=True, random_state=seed), usable
+    splitter = StratifiedGroupKFold(n_splits=usable, shuffle=True, random_state=seed)
+    if groups is None:
+        groups = np.arange(len(stratify))
+    return list(splitter.split(np.zeros(len(stratify)), stratify, groups)), usable
 
 
-def _out_of_fold_paired(matrix: np.ndarray, targets: GainTargets, seed: int, folds: int = 5):
-    splitter, _ = _folds(targets.y_gain, folds, seed)
+def _out_of_fold_paired(matrix: np.ndarray, targets: GainTargets, seed: int,
+                        folds: int = 5, penalty_c: float = 1.0):
+    splits, _ = _folds(targets.y_gain, folds, seed, source_groups(targets.sample_ids))
     gains = np.full(matrix.shape[0], np.nan)
-    for train_index, test_index in splitter.split(matrix, targets.y_gain):
+    for train_index, test_index in splits:
         parts = {}
         for role, outcome in (
             ("text_correct", targets.text_correct.astype(int)),
             ("fused_correct", targets.fused_correct.astype(int)),
         ):
-            fitted = _pipeline(seed, 1.0)
+            fitted = _pipeline(seed, penalty_c)
             fitted.fit(matrix[train_index], outcome[train_index])
             parts[role] = fitted.predict_proba(matrix[test_index])[:, 1]
         gains[test_index] = parts["fused_correct"] - parts["text_correct"]
@@ -546,11 +571,11 @@ def out_of_fold_gain(
     assert_fit_split(targets.split)
     matrix, _ = _aligned_matrix(features, targets.sample_ids, feature_set)
     if estimator_type == "paired_logistic":
-        return _out_of_fold_paired(matrix, targets, seed, folds)
+        return _out_of_fold_paired(matrix, targets, seed, folds, penalty_c)
 
-    splitter, _ = _folds(targets.y_gain, folds, seed)
+    splits, _ = _folds(targets.y_gain, folds, seed, source_groups(targets.sample_ids))
     gains = np.full(matrix.shape[0], np.nan)
-    for train_index, test_index in splitter.split(matrix, targets.y_gain):
+    for train_index, test_index in splits:
         fitted = _pipeline(seed, penalty_c)
         fitted.fit(matrix[train_index], targets.y_gain[train_index])
         gains[test_index] = fitted.predict_proba(matrix[test_index])[:, 1]
@@ -576,9 +601,9 @@ def shallow_forest_gain(
     from sklearn.ensemble import RandomForestClassifier
 
     matrix, _ = _aligned_matrix(features, targets.sample_ids, feature_set)
-    splitter, _ = _folds(targets.y_gain, folds, seed)
+    splits, _ = _folds(targets.y_gain, folds, seed, source_groups(targets.sample_ids))
     gains = np.full(matrix.shape[0], np.nan)
-    for train_index, test_index in splitter.split(matrix, targets.y_gain):
+    for train_index, test_index in splits:
         parts = {}
         for role, outcome in (
             ("text_correct", targets.text_correct.astype(int)),
